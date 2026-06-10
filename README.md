@@ -1,43 +1,62 @@
-# Atenção: 
-# Com o lançamento do GLPI 10 este plugin será descontinuado.
-Mais informações em: 
+# GLPI Dashboard — revived for GLPI 11
 
-https://glpi-project.org/
+A maintained fork of [stdonato/glpi-dashboard](https://github.com/stdonato/glpi-dashboard)
+(abandoned in 2022, broken since GLPI 10), brought back to life for **GLPI 11.x**,
+trimmed down to its most useful screens and security-hardened.
 
-https://glpi10.com/
+## Screens
 
+- **Dashboard** (`front/index1.php`) — ticket statistics: daily/monthly/total
+  counters, multi-year evolution chart, status breakdown, last-7-days activity,
+  server info (OS, uptime, RAM, disk).
+- **Tickets wallboard** (`front/tickets/tickets.php`) — live list of open
+  tickets (ID, status, title, technician, requester, location, priority),
+  sortable, designed for an always-on display.
+- **Metrics** (`front/metrics/index.php`) — dark full-screen KPI view
+  (new/assigned/pending/solved, resolution delays, top technicians), overall
+  or per entity/group.
+- **Configuration** — per-user settings: theme, background, chart colors,
+  entities, ticket statuses, years, metric period, displayed columns.
 
-# Attention:
-# With the release of GLPI 10 this plugin will be discontinued. 
-More info:
+Everything else from the original plugin (Parc/assets screens, 52 report
+pages, embedded TCPDF 5.0, maps, sidebar layout, notification endpoints) was
+**removed on purpose** — less attack surface, less maintenance.
 
-https://glpi-project.org/ 
+## Requirements
 
-https://glpi10.com/
+- GLPI **>= 11.0** (tested on 11.0.7)
+- PHP >= 8.2 (GLPI 11 requirement)
+- Linux server for the "Server Info" widget (`df`, `free`, `uptime`,
+  `lsb_release`) — the rest works anywhere
 
+## Installation
 
+1. Copy this repository to `<GLPI>/plugins/dashboard/`
+   (the directory **must** be named `dashboard`).
+2. GLPI → Administration → Plugins → **Dashboard** → Install, then Enable.
+3. The screens are available from the *Plugins → Dashboard* menu.
 
+When upgrading, replace the whole directory (delete + copy, or `rsync
+--delete`): leftover files from previous versions would remain executable.
 
-# Dashboard
+## Main changes vs. the original 1.0.3
 
+- **GLPI 11 compatibility**: fixed the version check that rejected GLPI >= 10
+  (lexicographic string comparison), replaced the 150 removed
+  `$DB->query()` calls with `doQuery()`, moved static assets to `public/`
+  (new GLPI 11 routing), declared `global $DB`/`$CFG_GLPI` in 173 legacy
+  scripts (GLPI 11 runs them inside a controller scope), dropped the
+  obsolete `inc/includes.php` includes, utf8mb4 schema.
+- **Trim-down**: ~350 PHP files → 32, focused on the screens above.
+- **Hardening**: every user input cast/validated (SQL injection and a
+  reflected XSS fixed), date ranges strictly validated, removed an orphaned
+  upload endpoint and the SourceForge phone-home.
 
-1 - Proceder a instalação como a de um plugin qualquer, descompactando o arquivo e copiando a pasta para a pasta plugins no servidor de GLPI.
+See the git history for the full, step-by-step story.
 
-2 - Na interface do GLPI acessar Configurar -> Plugins e efetuar a instalação.
+## Credits & license
 
-3 - Acessar no menu do GLPI: Plugins -> Dashboard
-
-
-#############################################################
-
-
-1 - Perform the installation as any plugin, unzipping the file and copying the folder to the plugins folder in GLPI server.
-
-2 - In the GLPI interface to access Setup -> Plugins for installation.
-
-3 - Get in GLPI Menu: Plugins -> Dashboard
-
-
-##############################################################
-
-![](https://sourceforge.net/p/glpidashboard/screenshot/GLPI_-_Dashboard_-_Home.png)
+- Original plugin by **Stevenes Donato** — thank you for years of service.
+- GLPI 11 revival: community fork, not affiliated with the original author
+  or Teclib.
+- License: **GPL v2 or later**, same as the original (see `COPYING.txt`).

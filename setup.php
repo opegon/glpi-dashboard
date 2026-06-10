@@ -6,7 +6,7 @@
  * Revived for GLPI 11 compatibility.
  */
 
-define('PLUGIN_DASHBOARD_VERSION', '2.1.1-dev');
+define('PLUGIN_DASHBOARD_VERSION', '2.1.1');
 define('PLUGIN_DASHBOARD_MIN_GLPI', '11.0');
 define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0');
 
@@ -27,7 +27,7 @@ function plugin_version_dashboard() {
       'version'      => PLUGIN_DASHBOARD_VERSION,
       'author'       => 'Stevenes Donato (original), GLPI 11 revival',
       'license'      => 'GPLv2+',
-      'homepage'     => 'https://github.com/stdonato/glpi-dashboard',
+      'homepage'     => 'https://github.com/opegon/glpi-dashboard',
       'requirements' => [
          'glpi' => [
             'min' => PLUGIN_DASHBOARD_MIN_GLPI,
