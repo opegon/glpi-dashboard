@@ -157,14 +157,14 @@ $selected = "0";
 	if($sel == "1") {
 	 
 	if(!isset($_POST["sel_grp"])) {
-	$id_grp = $_REQUEST["ent"];	
+	$id_grp = (int)$_REQUEST["ent"];	
 	}
 	
 	else {
-	$id_grp = $_POST["sel_grp"];
+	$id_grp = (int)$_POST["sel_grp"];
 	}
 	
-	if($id_grp == " " || $id_grp == 0) {
+	if($id_grp <= 0) {
 	echo '<script language="javascript"> alert(" ' . __('Select a group', 'dashboard') . ' "); </script>';
 	echo '<script language="javascript"> location.href="select_grupo.php"; </script>';
 	}	

@@ -6,7 +6,7 @@
  * Revived for GLPI 11 compatibility.
  */
 
-define('PLUGIN_DASHBOARD_VERSION', '2.1.0-dev');
+define('PLUGIN_DASHBOARD_VERSION', '2.1.1-dev');
 define('PLUGIN_DASHBOARD_MIN_GLPI', '11.0');
 define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0');
 

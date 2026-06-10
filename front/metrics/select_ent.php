@@ -149,14 +149,14 @@ $selected = "0";
 	if($sel == "1") {
 	 
 	if(!isset($_POST["sel_ent"])) {
-		$id_ent = $_REQUEST["ent"];	
+		$id_ent = (int)$_REQUEST["ent"];	
 	}
 	
 	else {
-		$id_ent = $_POST["sel_ent"];
+		$id_ent = (int)$_POST["sel_ent"];
 	}
 	
-	if($id_ent == " ") {
+	if($id_ent <= 0) {
 		echo '<script language="javascript"> alert(" ' . __('Select a entity', 'dashboard') . ' "); </script>';
 		echo '<script language="javascript"> location.href="select_ent.php"; </script>';
 	}	

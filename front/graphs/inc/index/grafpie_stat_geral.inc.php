@@ -1,16 +1,18 @@
 <?php
 global $DB, $CFG_GLPI;
 
-if(!empty($_POST['submit']))
-{	
-	$data_ini =  $_POST['date1'];	
+if(!empty($_POST['submit'])
+   && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['date1'] ?? '')
+   && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['date2'] ?? ''))
+{
+	$data_ini = $_POST['date1'];
 	$data_fin = $_POST['date2'];
 }
 
 else {
 	$data_ini = date("Y-m-01");
 	$data_fin = date("Y-m-d");
-}    
+}
 
 $month = date("Y-m");
 $datahoje = date("Y-m-d"); 

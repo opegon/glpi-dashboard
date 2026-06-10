@@ -265,6 +265,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 				 case "pa": $order = "ORDER BY glpi_tickets.priority ASC, glpi_tickets.date ASC"; break;	
 		  		 case "dd": $order = "ORDER BY glpi_tickets.time_to_resolve DESC"; break;
 				 case "da": $order = "ORDER BY glpi_tickets.time_to_resolve ASC"; break;	  	
+				 default: $order = "ORDER BY glpi_tickets.date_mod DESC"; break;
 				}	
 			}
 			
