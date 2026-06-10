@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $query2 = "
 SELECT id, name, contact, users_id, groups_id, phonetypes_id, phonemodels_id, brand, manufacturers_id, states_id 

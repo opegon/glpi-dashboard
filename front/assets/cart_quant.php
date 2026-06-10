@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $query_os = "
 SELECT glpi_cartridgeitems.id, glpi_cartridgeitems.name AS name, glpi_cartridgeitems.ref, COUNT( glpi_cartridges.cartridgeitems_id ) AS conta

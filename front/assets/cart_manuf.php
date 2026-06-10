@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $query_unk = "SELECT count(*) AS total
 FROM `glpi_cartridgeitems`

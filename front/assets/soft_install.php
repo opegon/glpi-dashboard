@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $query_os = "
 SELECT glpi_softwares.name AS name, COUNT( glpi_items_softwareversions.items_id ) AS conta

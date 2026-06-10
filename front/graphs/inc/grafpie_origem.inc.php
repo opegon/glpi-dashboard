@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $query2 = "
 SELECT glpi_requesttypes.name AS request, count( glpi_tickets.id ) AS total

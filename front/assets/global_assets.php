@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 #$arr_assets =  array('Computer', 'Monitor', 'Printer', 'Networkequipment', 'Phone', 'Peripheral', 'PDU', 'Rack', 'Enclosure', 'Passivedcequipment', 'Devicesimcard');
 $arr_assets =  array('Computer', 'Monitor', 'Printer', 'Networkequipment', 'Phone', 'Peripheral');

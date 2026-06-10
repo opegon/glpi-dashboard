@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 include ("../../../../inc/dbutils.php");
 include "../inc/functions.php";

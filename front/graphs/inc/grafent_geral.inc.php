@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $sql_ent = "SELECT COUNT(id) AS ids FROM `glpi_entities` ";
 $result_ent = $DB->doQuery($sql_ent) or die('erro');

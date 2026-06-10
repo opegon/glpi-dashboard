@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $data_inis = date("Y-m-d");  //hoje
 $data_fins = date('Y-m-d', strtotime('-6 days'));

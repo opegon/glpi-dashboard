@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $query2 = "
 SELECT glpi_deviceprocessors.designation AS name, glpi_items_deviceprocessors.frequency AS freq, count( glpi_items_deviceprocessors.id ) AS conta

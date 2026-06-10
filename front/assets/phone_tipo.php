@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $query2 = "
 SELECT glpi_computers.name AS name, count( glpi_tickets.id ) AS conta, glpi_computers.id AS cid

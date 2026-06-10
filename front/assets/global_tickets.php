@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $query_os = "
 SELECT glpi_items_tickets.itemtype AS tipo, glpi_items_tickets.`items_id` AS id , COUNT(*) AS conta

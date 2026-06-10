@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 if($id_grp != '') {
 

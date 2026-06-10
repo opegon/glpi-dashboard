@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 $query2 = "
 SELECT glpi_computertypes.name AS so, count( glpi_computers.id ) AS conta

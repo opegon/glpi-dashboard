@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 if($data_ini == $data_fin) {
 	$datas = "LIKE '".$data_ini."%'";

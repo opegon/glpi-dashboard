@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 
 if(!empty($_POST['submit']))
 {	

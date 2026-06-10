@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 echo ' <script type="text/javascript">
 

@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $sql = "
 SELECT COUNT(gt.id) AS total

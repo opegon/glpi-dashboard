@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $status = "(5,6)"	;	
 

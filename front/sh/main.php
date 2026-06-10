@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 define('GLPI_ROOT', '../../..');
 
 global $DB;

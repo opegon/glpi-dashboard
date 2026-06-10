@@ -1,5 +1,6 @@
 
 <?php
+global $DB, $CFG_GLPI;
 $query2 = "
 SELECT * FROM `glpi_consumableitems`
 ".$ent_cons." 

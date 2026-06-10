@@ -1,4 +1,5 @@
 <?php
+global $DB, $CFG_GLPI;
 
 $querydays = "
 SELECT count( id ) AS chamados , DATEDIFF( solvedate, date ) AS days
