@@ -51,21 +51,6 @@ function plugin_dashboard_install() {
       }
    }
 
-   // Referenced by front/inc/{notifica,update,del}.php but never created
-   // by any released version of the plugin (<= 1.0.3 shipped without it).
-   if (!$DB->tableExists('glpi_plugin_dashboard_notify')) {
-      $DB->doQuery(
-         "CREATE TABLE `glpi_plugin_dashboard_notify` (
-            `id`       INT NOT NULL AUTO_INCREMENT,
-            `users_id` INT NOT NULL,
-            `quant`    INT NOT NULL DEFAULT 0,
-            `type`     INT NOT NULL DEFAULT 0,
-            PRIMARY KEY (`id`),
-            UNIQUE KEY `users_type` (`users_id`, `type`)
-         ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}"
-      );
-   }
-
    if (!$DB->tableExists('glpi_plugin_dashboard_config')) {
       $DB->doQuery(
          "CREATE TABLE `glpi_plugin_dashboard_config` (

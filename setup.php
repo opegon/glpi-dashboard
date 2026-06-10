@@ -6,7 +6,7 @@
  * Revived for GLPI 11 compatibility.
  */
 
-define('PLUGIN_DASHBOARD_VERSION', '2.0.1-dev');
+define('PLUGIN_DASHBOARD_VERSION', '2.1.0-dev');
 define('PLUGIN_DASHBOARD_MIN_GLPI', '11.0');
 define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0');
 
@@ -15,9 +15,7 @@ function plugin_init_dashboard() {
 
    $PLUGIN_HOOKS['csrf_compliant']['dashboard'] = true;
 
-   Plugin::registerClass('PluginDashboardConfig', [
-      'addtabon' => ['Entity']
-   ]);
+   Plugin::registerClass('PluginDashboardConfig');
 
    $PLUGIN_HOOKS['menu_toadd']['dashboard']  = ['plugins' => 'PluginDashboardConfig'];
    $PLUGIN_HOOKS['config_page']['dashboard'] = 'front/index.php';

@@ -722,7 +722,7 @@ $total_due = $DB->fetchAssoc($result_due);
 					<?php
 						while($row = $DB->fetchAssoc($result_tec)) 
 						{					
-							echo "<tr><td><a href=./reports/rel_tecnico.php?con=1&sel_tec=".$row['id']."&stat=open target=_blank style='color: #526273;'> ".$row['name']." ".$row['sname']."</a></td><td style='text-align: center;' >".$row['tick']."</td></tr>";											
+							echo "<tr><td><span style='color: #526273;'> ".$row['name']." ".$row['sname']."</span></td><td style='text-align: center;' >".$row['tick']."</td></tr>";
 						}				
 					?>                                       
               </table>              
