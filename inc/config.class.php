@@ -63,12 +63,12 @@ class PluginDashboardConfig extends CommonDBTM {
       
       //get entity coordinates
       if(isset($_GET['id'])) {
-	      $query_coo = "SELECT * FROM glpi_plugin_dashboard_map WHERE entities_id = ".$_GET['id'];
-	      $result_coo = $DB->doQuery($query_coo) or die ("erro");
+	      $query_coo = "SELECT * FROM glpi_plugin_dashboard_map WHERE entities_id = " . (int)$_GET['id'];
+	      $result_coo = $DB->doQuery($query_coo);
 			$ent_info = $DB->fetchAssoc($result_coo);
-			
-			$LNG = $ent_info['lng'];
-			$LAT = $ent_info['lat'];
+
+			$LNG = $ent_info['lng'] ?? '';
+			$LAT = $ent_info['lat'] ?? '';
 		}
 		else {
 			$LNG = '';
@@ -102,7 +102,7 @@ class PluginDashboardConfig extends CommonDBTM {
 		
       echo "<tr class='tab_bg_2'><td>&nbsp;</td></tr>";      
 
-      echo "<td><input type='hidden' id='id' name='id' value=".$_GET['id']."></td>";           
+      echo "<td><input type='hidden' id='id' name='id' value='" . (int)($_GET['id'] ?? 0) . "'></td>";           
 		
 		if ($canedit) {
          echo "<tr class='tab_bg_2'>";
