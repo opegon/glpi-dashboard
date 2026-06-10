@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -86,7 +84,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -119,7 +117,7 @@ SELECT DISTINCT glpi_users.`id` AS id , glpi_users.`firstname` AS name, glpi_use
 ".$entidade_u."
 ORDER BY name ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 
 ?>
 <div id='content' >
@@ -176,7 +174,7 @@ a:hover { color: #000099; }
 		<?php
 		
 		// lista de técnicos
-		$res_tec = $DB->query($sql_tec);
+		$res_tec = $DB->doQuery($sql_tec);
 		$arr_tec = array();
 		$arr_tec[0] = "-- ". __('Select a technician','dashboard') . " --" ;
 		
@@ -305,7 +303,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 	
-	$result_cham = $DB->query($sql_cham);
+	$result_cham = $DB->doQuery($sql_cham);
 	
 	
 	$consulta1 =
@@ -323,7 +321,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 	
-	$result_cons1 = $DB->query($consulta1);
+	$result_cons1 = $DB->doQuery($consulta1);
 	
 	$conta_cons = $DB->numrows($result_cons1);
 	$consulta = $conta_cons;
@@ -342,7 +340,7 @@ if($con == "1") {
 	AND glpi_tickets.id = glpi_ticketcosts.`tickets_id`
 	".$entidade." " ;
 	
-	$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+	$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 	$data_ab = $DB->fetchAssoc($result_ab);
 	
 	$abertos = $data_ab['total'];
@@ -379,7 +377,7 @@ if($con == "1") {
 	FROM `glpi_users`
 	WHERE `id` = ".$id_tec." ";
 	
-	$result_nome = $DB->query($sql_nome) ;
+	$result_nome = $DB->doQuery($sql_nome) ;
 	
 	$DB->dataSeek($result_cham, 0);
 	while($row = $DB->fetchAssoc($result_nome)) {

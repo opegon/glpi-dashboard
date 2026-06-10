@@ -12,7 +12,7 @@ AND glpi_tickets.date BETWEEN '" . $data_fins ." 00:00:00' AND '".$data_inis." 2
 GROUP BY data
 ORDER BY data ASC ";
 
-$query_tecd = $DB->query($sql_tecd);
+$query_tecd = $DB->doQuery($sql_tecd);
 
 $arr_data = array();
 while ($row_result = $DB->fetchAssoc($query_tecd)){ 
@@ -35,7 +35,7 @@ while ($row = $DB->fetchAssoc($query_tecd)) {
 	". $entidade ."
 	GROUP BY data ";
 	
-	$query_tec = $DB->query($sql_tec);	
+	$query_tec = $DB->doQuery($sql_tec);	
 	
 	$row_result = $DB->fetchAssoc($query_tec);	
 	$v_row_result = $row_result['data'];
@@ -71,7 +71,7 @@ while ($row = $DB->fetchAssoc($query_tecd))	{
 	". $entidade ."
 	GROUP BY data ";
 		
-	$query_teci = $DB->query($sql_teci);
+	$query_teci = $DB->doQuery($sql_teci);
 	
 	$row_result = $DB->fetchAssoc($query_teci);	
 	$v_row_result = $row_result['data'];

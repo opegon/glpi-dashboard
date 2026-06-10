@@ -19,7 +19,7 @@ AND glpi_tickets.date ".$datas."
 GROUP BY cname
 ORDER BY conta DESC";
 
-$query_tec = $DB->query($sql_tec);
+$query_tec = $DB->doQuery($sql_tec);
 $contador = $DB->numrows($query_tec);
 
 //chart height

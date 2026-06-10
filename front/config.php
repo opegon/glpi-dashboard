@@ -1,8 +1,6 @@
 <?php
 
 
-include ("../../../inc/includes.php");
-include ("../../../inc/config.php");
 
 Session::checkLoginUser();
 Session::checkRight("profile", READ);
@@ -95,7 +93,7 @@ function chart(theme) {
 					
 					// selected entity for index
 					$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-					$result_e = $DB->query($sql_e);					
+					$result_e = $DB->doQuery($sql_e);					
 					$prev_ent = $DB->fetchAssoc($result_e);	
 					
 			      echo '<div id="datas-tec2" class="col-md-12 fluid" style="background-color:#fff; margin-top:20px;">';
@@ -124,7 +122,7 @@ function chart(theme) {
 					WHERE id IN (".$ents.")
 					ORDER BY `name` ASC ";
 					
-					$result_ent = $DB->query($sql_ent);
+					$result_ent = $DB->doQuery($sql_ent);
 					
 					$arr_ent = array();
 					
@@ -200,7 +198,7 @@ function chart(theme) {
 								$ent = implode(",",$entities);												
 								
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id) VALUES ('entity', '".$ent."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$ent."' ";																
-								$result = $DB->query($query);	
+								$result = $DB->doQuery($query);	
 								
 								//reload page
 								echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=config.php'>";	
@@ -210,7 +208,7 @@ function chart(theme) {
 								$ent = implode(',',$ents_sel);																				
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('entity', '".$ent."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$ent."' ";																
-								$result = $DB->query($query);	
+								$result = $DB->doQuery($query);	
 								
 								//reload page
 								echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=config.php'>";																						
@@ -219,7 +217,7 @@ function chart(theme) {
 			
 					// years in index
 					$sql_y = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'num_years' AND users_id = ".$_SESSION['glpiID']."";
-					$result_y = $DB->query($sql_y);
+					$result_y = $DB->doQuery($sql_y);
 					$prev_years = $DB->result($result_y,0,'value');
 			                        
 					//count years
@@ -229,7 +227,7 @@ function chart(theme) {
 						AND date IS NOT NULL
 						ORDER BY year ASC";
 					
-					$result = $DB->query($query);
+					$result = $DB->doQuery($query);
 					$conta_y = $DB->numrows($result);
 					
 					$arr_years = array();
@@ -247,7 +245,7 @@ function chart(theme) {
 								$skin = $_REQUEST['theme'];																									
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('theme', '".$skin."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$skin."' ";																
-								$result = $DB->query($query);	
+								$result = $DB->doQuery($query);	
 								
 								$_SESSION['theme'] = $skin;
 								$_SESSION['style'] = $skin;
@@ -263,7 +261,7 @@ function chart(theme) {
 								$back = $_REQUEST['back'];																									
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('back', '".$back."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$back."' ";																
-								$result = $DB->query($query);	
+								$result = $DB->doQuery($query);	
 								
 								$_SESSION['back'] = $back;																																													
 						}
@@ -274,7 +272,7 @@ function chart(theme) {
 								$colors = $_REQUEST['colors'];																									
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id) 
 											VALUES ('charts_colors', '".$colors."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$colors."' ";																
-								$result = $DB->query($query);	
+								$result = $DB->doQuery($query);	
 								
 								$_SESSION['charts_colors'] = $colors;
 								
@@ -288,7 +286,7 @@ function chart(theme) {
 							$metric = $_REQUEST['metric'];																							
 							$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 										  VALUES ('metric', '".$metric."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$metric."' ";																
-							$result = $DB->query($query);	
+							$result = $DB->doQuery($query);	
 							
 							//reload page
 							echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=config.php'>";		
@@ -297,7 +295,7 @@ function chart(theme) {
 			
 			//status for tickets page
 			$query_sta = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'status' AND users_id = ".$_SESSION['glpiID']."";
-			$result_sta = $DB->query($query_sta);
+			$result_sta = $DB->doQuery($query_sta);
 			$prev_status = $DB->fetchAssoc($result_sta);
 			
 			//separa string com virgulas e converte em array
@@ -349,7 +347,7 @@ function chart(theme) {
 					$status = implode(',',$_REQUEST['sel_stat']);																	
 					$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 								  VALUES ('status', '".$status."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$status."' ";																
-					$result = $DB->query($query);	
+					$result = $DB->doQuery($query);	
 					
 					//reload page
 					echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=config.php'>\n";																																	
@@ -361,7 +359,7 @@ function chart(theme) {
 
 			//years for index page
 			$query_years = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'num_years' AND users_id = ".$_SESSION['glpiID']."";
-			$result_years = $DB->query($query_years);
+			$result_years = $DB->doQuery($query_years);
 			$prev_years = $DB->fetchAssoc($result_years);
 			
 			//separa string com virgulas e converte em array
@@ -418,7 +416,7 @@ function chart(theme) {
 				$num = implode(',',$_POST['num']);																									
 				$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 							  VALUES ('num_years', '".$num."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$num."' ";																
-				$result = $DB->query($query);	
+				$result = $DB->doQuery($query);	
 				
 				//reload page
 				echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=config.php'>";																				
@@ -430,7 +428,7 @@ function chart(theme) {
 
 		// metric period
 		$query_met = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'metric' AND users_id = ".$_SESSION['glpiID']." ";																
-		$result_met = $DB->query($query_met);
+		$result_met = $DB->doQuery($query_met);
 		
 		$sel_period = $DB->result($result_met,0,'value');	
 		
@@ -497,7 +495,7 @@ function chart(theme) {
 		
 		//get update option
 		$query_up = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'update'";																
-		$result_up = $DB->query($query_up);
+		$result_up = $DB->doQuery($query_up);
 		
 		$up_option = $DB->result($result_up,0,'value');	
 					
@@ -529,13 +527,13 @@ function chart(theme) {
 					
 					$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 								  VALUES ('update', '".$update."', 'x') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$update."' ";																
-					$result = $DB->query($query);																																					
+					$result = $DB->doQuery($query);																																					
 				}																	
 
 					
 			// index layout
 			$query_lay = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'layout' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_lay = $DB->query($query_lay);
+			$result_lay = $DB->doQuery($query_lay);
 			
 			$layout = $DB->result($result_lay,0,'value');	
 			
@@ -565,13 +563,13 @@ function chart(theme) {
 								$update = $_POST['layout'];																				
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('layout', '".$update."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$update."' ";																
-								$result = $DB->query($query);																																					
+								$result = $DB->doQuery($query);																																					
 					}					
 
 					
 			// server info
 			$query_info = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'info' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_info = $DB->query($query_info);			
+			$result_info = $DB->doQuery($query_info);			
 			$info = $DB->result($result_info,0,'value');	
 			
 			echo "<tr>\n";
@@ -600,29 +598,29 @@ function chart(theme) {
 								$info = $_POST['info'];																				
 								$query = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('info', '".$info."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$info."' ";																
-								$result = $DB->query($query);																																					
+								$result = $DB->doQuery($query);																																					
 					}	
 					
 					
 			// Tickets page settings
 			$query_due = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'duedate' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_due = $DB->query($query_due);			
+			$result_due = $DB->doQuery($query_due);			
 			$due = $DB->result($result_due,0,'value');	
 
 			$query_ent = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity_cham' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_ent = $DB->query($query_ent);			
+			$result_ent = $DB->doQuery($query_ent);			
 			$ent_cham = $DB->result($result_ent,0,'value');
 			
 			$query_loc = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'location' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_loc = $DB->query($query_loc);			
+			$result_loc = $DB->doQuery($query_loc);			
 			$loc = $DB->result($result_loc,0,'value');
 			
 			$query_pop = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'popup' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_pop = $DB->query($query_pop);			
+			$result_pop = $DB->doQuery($query_pop);			
 			$pop = $DB->result($result_pop,0,'value');
 			
 			$query_tit = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'title' AND users_id = ".$_SESSION['glpiID']." ";																
-			$result_tit = $DB->query($query_tit);			
+			$result_tit = $DB->doQuery($query_tit);			
 			$tit = $DB->result($result_tit,0,'value');				
 						
 			
@@ -724,7 +722,7 @@ function chart(theme) {
 								$up_due = $_POST['due'];																				
 								$query_due = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('duedate', '".$up_due."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$up_due."' ";																
-								$result_due = $DB->query($query_due);																																																			
+								$result_due = $DB->doQuery($query_due);																																																			
 					}	
 
 			if(isset($_POST['entity']))  {	      	
@@ -733,7 +731,7 @@ function chart(theme) {
 								$up_ent = $_POST['entity'];																				
 								$query_ent = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('entity_cham', '".$up_ent."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$up_ent."' ";																
-								$result_ent = $DB->query($query_ent);																																																				
+								$result_ent = $DB->doQuery($query_ent);																																																				
 					}
 					
 			if(isset($_POST['loc']))  {	      	
@@ -742,7 +740,7 @@ function chart(theme) {
 								$up_loc = $_POST['loc'];																				
 								$query_loc = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('location', '".$up_loc."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$up_loc."' ";																
-								$result_loc = $DB->query($query_loc);																																																				
+								$result_loc = $DB->doQuery($query_loc);																																																				
 					}	
 					
 			if(isset($_POST['pop']))  {	      	
@@ -751,7 +749,7 @@ function chart(theme) {
 								$up_pop = $_POST['pop'];																				
 								$query_pop = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('popup', '".$up_pop."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$up_pop."' ";																
-								$result_pop = $DB->query($query_pop);																																																				
+								$result_pop = $DB->doQuery($query_pop);																																																				
 					}	
 					
 			if(isset($_POST['tit']))  {	      	
@@ -760,7 +758,7 @@ function chart(theme) {
 								$up_tit = $_POST['tit'];																				
 								$query_tit = "INSERT INTO glpi_plugin_dashboard_config (name, value, users_id)
 											  VALUES ('title', '".$up_tit."', '".$_SESSION['glpiID']."') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id), value = '".$up_tit."' ";																
-								$result_tit = $DB->query($query_tit);																																																				
+								$result_tit = $DB->doQuery($query_tit);																																																				
 					}										
 			
 			//index widgets

@@ -1,7 +1,5 @@
 <?php
 define('GLPI_ROOT', '../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;
 
@@ -15,7 +13,7 @@ WHERE glpi_tickets.is_deleted = '0'
 AND date IS NOT NULL
 ORDER BY year DESC ";
 	
-$result_y = $DB->query($query_y);
+$result_y = $DB->doQuery($query_y);
 $num_years = $DB->numrows($result_y);
 
 
@@ -26,7 +24,7 @@ WHERE glpi_tickets.is_deleted = '0'
 AND date IS NOT NULL
 ORDER BY month DESC ";
 	
-$result_m = $DB->query($query_m);
+$result_m = $DB->doQuery($query_m);
 $num_months = $DB->numrows($result_m);
 
 
@@ -35,7 +33,7 @@ $query_tick = "SELECT count(*) AS tickets
 FROM glpi_tickets
 WHERE is_deleted = 0";
 
-$result_tick = $DB->query($query_tick);
+$result_tick = $DB->doQuery($query_tick);
 $num_tickets = $DB->result($result_tick,0,'tickets');
 
 
@@ -76,7 +74,7 @@ FROM glpi_tickets
 WHERE is_deleted = 0
 AND date LIKE '%".$row['month']."%' ";
 
-$result = $DB->query($query);
+$result = $DB->doQuery($query);
 $row_mes = $DB->fetchAssoc($result);
 
 echo $row_mes['data']." - ".$row_mes['conta']."<br />";

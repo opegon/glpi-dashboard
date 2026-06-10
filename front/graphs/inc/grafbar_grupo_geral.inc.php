@@ -14,7 +14,7 @@ ORDER BY conta DESC
 LIMIT 10
  ";
 
-$result3 = $DB->query($query3) or die('erro');
+$result3 = $DB->doQuery($query3) or die('erro');
 
 $arr_grf3 = array();
 while ($row_result = $DB->fetchAssoc($result3)) {

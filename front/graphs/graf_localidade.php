@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 Session::checkLoginUser();
 Session::checkRight("profile", READ);
@@ -88,7 +86,7 @@ $datahoje = date("Y-m-d");
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -112,7 +110,7 @@ FROM glpi_locations
 ".$entidade."
 ORDER BY name ASC ";
 
-$result_loc = $DB->query($sql_loc);
+$result_loc = $DB->doQuery($sql_loc);
 $ent = $DB->fetchAssoc($result_loc);
 
 
@@ -140,7 +138,7 @@ function dropdown( $name, array $options, $selected=null )
     return $dropdown;
 }
 
-$res_loc = $DB->query($sql_loc);
+$res_loc = $DB->doQuery($sql_loc);
 $arr_loc = array();
 $arr_loc[0] = "-- ". __('Select a location','dashboard') . " --" ;
 
@@ -154,7 +152,7 @@ while ($row_result = $DB->fetchAssoc($result_loc))
 	FROM glpi_entities
 	WHERE id = ".$row_result['ent']." ";
 
-	$result_ent = $DB->query($sql_ent);
+	$result_ent = $DB->doQuery($sql_ent);
 	$ent_loc = $DB->result($result_ent,0,'name');
 
 	$v_row_result = $row_result['id'];
@@ -276,7 +274,7 @@ $selected = $id_loc;
 		FROM `glpi_locations`
 		WHERE id = ".$id_loc." ";
 		
-		$result_nm = $DB->query($sql_nm);
+		$result_nm = $DB->doQuery($sql_nm);
 		$ent_name = $DB->fetchAssoc($result_nm);
 		
 		
@@ -288,7 +286,7 @@ $selected = $id_loc;
 		AND glpi_tickets.is_deleted = 0
 		AND glpi_tickets.locations_id = ".$id_loc." ";
 		
-		$result2 = $DB->query($query2) or die('erro');
+		$result2 = $DB->doQuery($query2) or die('erro');
 		$total = $DB->fetchAssoc($result2);
 		
 		echo '<div id="entidade" class="col-md-12 fluid">';

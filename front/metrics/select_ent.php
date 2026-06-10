@@ -1,6 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
 global $DB, $CFG_GLPI;
 
 Session::checkLoginUser();
@@ -38,7 +37,7 @@ FROM glpi_tickets
 WHERE glpi_tickets.status NOT IN ".$status."
 AND glpi_tickets.is_deleted = 0" ;
 
-$result = $DB->query($sql);
+$result = $DB->doQuery($sql);
 $data = $DB->fetchAssoc($result);
 
 $abertos = $data['total']; 
@@ -69,7 +68,7 @@ function dropdown( $name, array $options, $selected=null )
 //select user entities
 										
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -89,10 +88,10 @@ FROM `glpi_entities`
 WHERE id IN (".$ents.")
 ORDER BY `cname` ASC ";
 
-$result_ent = $DB->query($sql_ent);
+$result_ent = $DB->doQuery($sql_ent);
 $ent = $DB->fetchAssoc($result_ent);
 
-$res_ent = $DB->query($sql_ent);
+$res_ent = $DB->doQuery($sql_ent);
 $arr_ent = array();
 $arr_ent[0] = "-- ". __('Select a entity', 'dashboard') . " --" ;
 

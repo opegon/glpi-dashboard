@@ -12,7 +12,7 @@ GROUP BY month
 ORDER BY month
  ";
 
-$resultm = $DB->query($querym) or die('erro');
+$resultm = $DB->doQuery($querym) or die('erro');
 
 $arr_grfm = array();
 while ($row_result = $DB->fetchAssoc($resultm))
@@ -57,7 +57,7 @@ while ($row_result = $DB->fetchAssoc($resultm))
 	GROUP BY month
 	ORDER BY month";
 
-	$resulta2 = $DB->query($querya2) or die('erronb');
+	$resulta2 = $DB->doQuery($querya2) or die('erronb');
 	$row_result2 = $DB->fetchAssoc($resulta2);
 
 		$v_row_result = $row_result['month_l'];
@@ -96,7 +96,7 @@ while ($row_result = $DB->fetchAssoc($resultm))
 	GROUP BY month
 	ORDER BY month";
 
-	$results2 = $DB->query($querys2) or die('erronb');
+	$results2 = $DB->doQuery($querys2) or die('erronb');
 	$row_result2 = $DB->fetchAssoc($results2);
 
 		$v_row_result = $row_result['month_l'];
@@ -131,7 +131,7 @@ while ($row_result = $DB->fetchAssoc($resultm))
 	GROUP BY month
 	ORDER BY month ";
 
-	$resultp = $DB->query($queryp) or die('errof');
+	$resultp = $DB->doQuery($queryp) or die('errof');
 
 	$row_resultp = $DB->fetchAssoc($resultp);
 

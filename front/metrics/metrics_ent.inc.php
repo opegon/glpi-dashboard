@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 global $DB;
 
@@ -106,7 +104,7 @@ switch (date("w")) {
 
 // time period for metrics
 $sql_met = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'metric' AND users_id = ".$_SESSION['glpiID']."";
-$result_met = $DB->query($sql_met);
+$result_met = $DB->doQuery($sql_met);
 $sel_period = $DB->result($result_met,0,'value');
 
 // entity
@@ -137,7 +135,7 @@ if($id_ent != '') {
 	//entity name
 	if($sel_ent != '') {		
 		$sql_e = "SELECT name FROM glpi_entities WHERE id = ".$sel_ent."";
-		$result_e = $DB->query($sql_e);
+		$result_e = $DB->doQuery($sql_e);
 		$actent = $DB->result($result_e,0,'name');	
 	}
 	
@@ -158,7 +156,7 @@ $sql_ano =	"SELECT COUNT(glpi_tickets.id) as total
       AND DATE_FORMAT( glpi_tickets.date, '%Y' ) IN (".$ano.")
       $entidade ";
 
-$result_ano = $DB->query($sql_ano);
+$result_ano = $DB->doQuery($sql_ano);
 $total_ano = $DB->fetchAssoc($result_ano);
   
 
@@ -171,7 +169,7 @@ $sql_mes =	"SELECT COUNT(glpi_tickets.id) as total
       $period
 		$entidade ";
 
-$result_mes = $DB->query($sql_mes);
+$result_mes = $DB->doQuery($sql_mes);
 $total_mes = $DB->fetchAssoc($result_mes);
 
   
@@ -185,7 +183,7 @@ $entidade
 GROUP BY MONTH
 ORDER BY MONTH ASC ";
 
-$resultm = $DB->query($querym) or die('erro');
+$resultm = $DB->doQuery($querym) or die('erro');
 
 $arr_grfm = array();
 while ($row_result = $DB->fetchAssoc($resultm))		
@@ -212,7 +210,7 @@ $sql_hoje =	"SELECT COUNT(glpi_tickets.id) as total
       AND glpi_tickets.is_deleted = '0'
       ".$entidade." ";
 
-$result_hoje = $DB->query($sql_hoje);
+$result_hoje = $DB->doQuery($sql_hoje);
 $today_tickets = $DB->result($result_hoje,0,'total');
 
 //Ticktes by day
@@ -225,7 +223,7 @@ $entidade
 GROUP BY day
 ORDER BY day";
 
-$resultd = $DB->query($queryd) or die('erro_day');
+$resultd = $DB->doQuery($queryd) or die('erro_day');
 
 $arr_day = array();
 $arr_days = array();
@@ -256,7 +254,7 @@ $period
 $entidade
 GROUP BY days ";
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 
 
 $arr_grf2 = array();
@@ -297,7 +295,7 @@ $entidade
 GROUP BY id
 ORDER BY id DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 $conta_cons = $DB->numrows($result_cham);
 
 // Count overdue tickets
@@ -331,7 +329,7 @@ $entidade
 GROUP BY glpi_tickets.status
 ORDER BY tick DESC ";
 		
-$result_sta = $DB->query($query_sta) or die('erro_stat');
+$result_sta = $DB->doQuery($query_sta) or die('erro_stat');
 
 $arr_sta = array();
 while ($row_result = $DB->fetchAssoc($result_sta))		
@@ -359,7 +357,7 @@ $query_type = "SELECT count(id) AS quant, type
 	GROUP BY type
 	ORDER BY type ASC"; 
 
-$res_type = $DB->query($query_type);
+$res_type = $DB->doQuery($query_type);
 
 $inc = $DB->result($res_type,0,'quant');
 $req = $DB->result($res_type,1,'quant');
@@ -383,7 +381,7 @@ $query_prob = "SELECT count(id) AS quant
 	$periodp
 	$ent_problem ";
 
-$res_prob = $DB->query($query_prob);
+$res_prob = $DB->doQuery($query_prob);
 
 $prob = $DB->result($res_prob,0,'quant');
 $prob_label = __('Problem');
@@ -413,7 +411,7 @@ $query_sat =
 	$period
 	$entidade ";
 
-	$result_sat = $DB->query($query_sat) or die('erro_sat');
+	$result_sat = $DB->doQuery($query_sat) or die('erro_sat');
 	$sat = $DB->result($result_sat,0,'media');
 	$satisf = round(($sat*100/5),1);
 
@@ -432,7 +430,7 @@ $query_sat =
 	$period
 	$entidade ";
 	
-	$result_stat = $DB->query($query_stat);
+	$result_stat = $DB->doQuery($query_stat);
 	
 	$new = $DB->result($result_stat,0,'new');
 	$assig = $DB->result($result_stat,0,'assig');
@@ -460,7 +458,7 @@ $query_sat =
 	$entidade ";
 	
 	 
-	$result_staty = $DB->query($query_staty);
+	$result_staty = $DB->doQuery($query_staty);
 	
 	$newy = $DB->result($result_staty,0,'new');
 	$assigy = $DB->result($result_staty,0,'assig');

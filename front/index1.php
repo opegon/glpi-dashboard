@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../inc/includes.php");
-include ("../../../inc/config.php");
 
 global $DB;
 
@@ -11,7 +9,7 @@ $userID = $_SESSION['glpiID'];
 
 # entity in index
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$userID."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '') { 	
@@ -20,7 +18,7 @@ if($sel_ent == '') {
 	$entities = $_SESSION['glpiactiveentities'];
 	$sel_ent = implode(",",$entities);		
 	$query = "SELECT name FROM glpi_entities WHERE id IN (".$sel_ent.")";
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$ent_name1 = $DB->result($result,0,'name');
 	if(count($entities)>1) {
 		$ent_name = __('Tickets Statistics','dashboard');
@@ -35,14 +33,14 @@ elseif(strstr($sel_ent,",")) {
 
 else {
 	$query = "SELECT name FROM glpi_entities WHERE id IN (".$sel_ent.")";
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$ent_name1 = $DB->result($result,0,'name');
 	$ent_name = __('Tickets Statistics','dashboard')." :  ". $ent_name1 ;
 }
 
 # years in index
 $sql_y = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'num_years' AND users_id = ".$userID."";
-$result_y = $DB->query($sql_y);
+$result_y = $DB->doQuery($sql_y);
 $num_years = $DB->result($result_y,0,'value');
 
 if($num_years == '') {
@@ -51,7 +49,7 @@ if($num_years == '') {
 
 # color theme
 $sql_theme = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'theme' AND users_id = ".$userID."";
-$result_theme = $DB->query($sql_theme);
+$result_theme = $DB->doQuery($sql_theme);
 $theme = $DB->result($result_theme,0,'value');
 $style = $theme;
 
@@ -66,7 +64,7 @@ $_SESSION['style'] = $theme;
 
 # background
 $sql_back = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'back' AND users_id = ".$userID."";
-$result_back = $DB->query($sql_back);
+$result_back = $DB->doQuery($sql_back);
 $back = $DB->result($result_back,0,'value');
 
 if($back == '') {
@@ -77,7 +75,7 @@ $_SESSION['back'] = $back;
 
 # charts colors 
 $sql_colors = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'charts_colors' AND users_id = ".$userID."";
-$result_colors = $DB->query($sql_colors);
+$result_colors = $DB->doQuery($sql_colors);
 $colors = $DB->result($result_colors,0,'value');
 
 if($colors == '') {
@@ -113,7 +111,7 @@ $_SESSION['charts_colors'] = $colors;
     
 //user image and name
 	$sql_photo = "SELECT picture, name FROM glpi_users WHERE id = $userID ";	
-	$res_photo = $DB->query($sql_photo);
+	$res_photo = $DB->doQuery($sql_photo);
 	$pic = $DB->result($res_photo,0,'picture');
 	
 	$photo_url = User::getURLForPicture($pic);      
@@ -128,7 +126,7 @@ else {
 		
 //version check	              								              								
 	$query_up = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'update'";																
-	$result_up = $DB->query($query_up);
+	$result_up = $DB->doQuery($query_up);
 
 	$up_option = $DB->result($result_up,0,'value');	
 	              

@@ -1,8 +1,6 @@
 <?php
 
 define('GLPI_ROOT', '../../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;
 
@@ -19,7 +17,7 @@ $passo = $_REQUEST['ab'] - ($_REQUEST['dif'] - 1);
 	WHERE users_id = ". $_REQUEST['usr'] ." 
 	AND type = 0";
 	
-	$result_up = $DB->query($query_up);
+	$result_up = $DB->doQuery($query_up);
 	
 	
 echo "<script>location.href='../index.php';</script>"; 
@@ -36,7 +34,7 @@ $passo = $_REQUEST['ab'] - ($_REQUEST['dif'] - 1);
 	WHERE users_id = ". $_REQUEST['usr'] ." 
 	AND type = 1";
 	
-	$result_up = $DB->query($query_up);
+	$result_up = $DB->doQuery($query_up);
 	
 echo "<script>location.href='../index.php';</script>"; 
 }

@@ -10,7 +10,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -37,7 +37,7 @@ AND glpi_tickets.date ".$datas."
 GROUP BY `users_id`
 ORDER BY conta DESC ";
 
-$query_tec = $DB->query($sql_tec) or die('erro t');
+$query_tec = $DB->doQuery($sql_tec) or die('erro t');
 
 //$techs = array();
 $arr_techs = array();
@@ -67,7 +67,7 @@ while ($row_result = $DB->fetchAssoc($query_tec)) {
 	GROUP BY `users_id`
 	ORDER BY name ASC ";
 	
-	$query_open = $DB->query($sql_open) or die('erro o');
+	$query_open = $DB->doQuery($sql_open) or die('erro o');
 	
 	$res_open = $DB->fetchAssoc($query_open);
 	
@@ -99,7 +99,7 @@ while ($row_result = $DB->fetchAssoc($query_tec)) {
 	GROUP BY `users_id`
 	ORDER BY name ASC ";
 	
-	$query_close = $DB->query($sql_close) or die('erro o');
+	$query_close = $DB->doQuery($sql_close) or die('erro o');
 	
 	$res_close = $DB->fetchAssoc($query_close);
 	

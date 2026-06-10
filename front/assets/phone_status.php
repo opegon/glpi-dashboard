@@ -13,7 +13,7 @@ GROUP BY items_id
 ORDER BY `conta` DESC ";
 
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 	
 echo ' 
 <table cellpadding="0" cellspacing="0" border="0" class="display" id="ticket">

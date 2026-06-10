@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 global $DB, $con;
 
@@ -39,7 +37,7 @@ function margins() {
 	
 	global $DB;
 	$query_lay = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'layout' AND users_id = ".$_SESSION['glpiID']." ";																
-						$result_lay = $DB->query($query_lay);					
+						$result_lay = $DB->doQuery($query_lay);					
 						$layout = $DB->result($result_lay,0,'value');
 						
 	//redirect to index
@@ -67,7 +65,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -200,10 +198,10 @@ else {
 								".$entidade_g."
 								ORDER BY `name` ASC";
 
-								$result_techs = $DB->query($sql_techs);
+								$result_techs = $DB->doQuery($sql_techs);
 								$grp = $DB->fetchAssoc($result_techs);
 
-								$res_techs = $DB->query($sql_techs);
+								$res_techs = $DB->doQuery($sql_techs);
 								$arr_techs = array();										
 								$arr_techs[0] = "". __('All') . "" ;
 
@@ -308,7 +306,7 @@ AND glpi_tickets.date ". $datas2 ."
 GROUP BY id
 ORDER BY fname ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $conta_cons = $DB->numrows($result_tec);
 
 //status
@@ -318,7 +316,7 @@ $status_closed = "('5','6')";
 //check if satisfaction is active
 $query_sats = " SELECT * FROM `glpi_ticketsatisfactions` WHERE 1";
 
-$result_sats = $DB->query($query_sats);
+$result_sats = $DB->doQuery($query_sats);
 $sats = $DB->fetchAssoc($result_sats);
 
 echo "<div class='well info_box fluid col-md-12 report' style='margin-left: -1px;'>";
@@ -373,7 +371,7 @@ AND glpi_tickets_users.type = 2
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;
 
-$result_total = $DB->query($sql_total) or die ("erro_total");
+$result_total = $DB->doQuery($sql_total) or die ("erro_total");
 $data_total = $DB->fetchAssoc($result_total);
 
 $total = $data_total['total'];
@@ -393,7 +391,7 @@ AND glpi_tickets_users.type = 2
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;
 
-$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 $data_ab = $DB->fetchAssoc($result_ab);
 
 $abertos = $data_ab['total'];
@@ -413,7 +411,7 @@ AND glpi_tickets_users.type = 2
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;
 
-$result_sol = $DB->query($sql_sol) or die ("erro_sol");
+$result_sol = $DB->doQuery($sql_sol) or die ("erro_sol");
 $data_sol = $DB->fetchAssoc($result_sol);
 
 $solucionados = $data_sol['total'];
@@ -433,7 +431,7 @@ AND glpi_tickets_users.type = 2
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;
 
-$result_clo = $DB->query($sql_clo) or die ("erro_clo");
+$result_clo = $DB->doQuery($sql_clo) or die ("erro_clo");
 $data_clo = $DB->fetchAssoc($result_clo);
 
 $fechados = $data_clo['total'];
@@ -454,7 +452,7 @@ AND glpi_tickets_users.users_id = ".$id_tec['id']."
 ".$grupo_tic."
 ".$grupo_tic1." ";
 
-$result_sat = $DB->query($query_sat) or die('erro_sat');
+$result_sat = $DB->doQuery($query_sat) or die('erro_sat');
 $media = $DB->fetchAssoc($result_sat);
 
 $satisfacao = round(($media['media']/5)*100,1);
@@ -513,7 +511,7 @@ AND glpi_tickets.solvedate ".$datas2."
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;
 
-$result_due = $DB->query($sql_due) or die ("erro_late");
+$result_due = $DB->doQuery($sql_due) or die ("erro_late");
 $data_due = $DB->fetchAssoc($result_due);
  
 $atrasados = $data_due['total'];
@@ -533,7 +531,7 @@ AND glpi_tickets_users.type = 2
 ". $grupo_tic ."
 ". $grupo_tic1 ." " ;			
 
-$result_bac = $DB->query($sql_bac) or die ("erro_ab");
+$result_bac = $DB->doQuery($sql_bac) or die ("erro_ab");
 $data_bac = $DB->fetchAssoc($result_bac);
 
 $back_ac = $data_bac['total'];		

@@ -1,8 +1,6 @@
 <?php
 
 define('GLPI_ROOT', '../../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;  
 
@@ -81,7 +79,7 @@ Session::checkRight("profile", READ);
 //entities
 /*if(isset($_SESSION['glpiID'])) {
 	$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-	$result_e = $DB->query($sql_e);
+	$result_e = $DB->doQuery($sql_e);
 	$sel_ent = $DB->result($result_e,0,'value');
 
 	$entidade = "AND entities_id IN (".$sel_ent.")";
@@ -179,7 +177,7 @@ else {
 
 $query_cloc = "SELECT COUNT(id) AS conta FROM `glpi_locations` WHERE latitude IS NOT NULL";
 
-$res_cloc = $DB->query($query_cloc);
+$res_cloc = $DB->doQuery($query_cloc);
 $cloc = $DB->result($res_cloc,0,'conta');
 
 $conta_loc = count($cloc);
@@ -190,7 +188,7 @@ $query_coo = "	SELECT id
 	".$entidade."
 	ORDER BY id ASC ";
 	
-$res_coo = $DB->query($query_coo);
+$res_coo = $DB->doQuery($query_coo);
 
 ?>
 
@@ -212,7 +210,7 @@ while ($row_id = $DB->fetchAssoc($res_coo)) {
 	GROUP BY id
 	ORDER BY id DESC";	
 	
-	$result = $DB->query($query_loc) or die ("error query_loc");
+	$result = $DB->doQuery($query_loc) or die ("error query_loc");
 	$row = $DB->fetchAssoc($result);
 	
 	// get location tickets
@@ -226,7 +224,7 @@ while ($row_id = $DB->fetchAssoc($res_coo)) {
 	GROUP BY locations_id 
 	ORDER BY locations_id DESC";	
 	
-	$result_cham = $DB->query($query_cham) or die ("error query_cham");
+	$result_cham = $DB->doQuery($query_cham) or die ("error query_cham");
 	$row_cham = $DB->fetchAssoc($result_cham); 
  
   $id = $row['entities_id'];

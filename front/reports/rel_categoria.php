@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -42,7 +40,7 @@ else {
 if(!isset($_REQUEST['sel_ent']) || $_REQUEST['sel_ent'] == 0) {
 	
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -172,7 +170,7 @@ else {
 										". $entidade_cw ."								
 										ORDER BY `name` ASC ";
 					
-										$result_cat = $DB->query($sql_cat);
+										$result_cat = $DB->doQuery($sql_cat);
 					
 										$arr_cat = array();
 										$arr_cat[0] = "-- ". __('Select a category', 'dashboard') . " --" ;
@@ -303,7 +301,7 @@ else {
 			GROUP BY id
 			ORDER BY id DESC ";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 
 			$consulta1 =
@@ -318,7 +316,7 @@ else {
 			GROUP BY id
 			ORDER BY id DESC ";
 
-			$result_cons1 = $DB->query($consulta1);		
+			$result_cons1 = $DB->doQuery($consulta1);		
 			
 			$conta_cons = $DB->numrows($result_cons1);
 			$consulta = $conta_cons;
@@ -334,7 +332,7 @@ else {
 			AND glpi_tickets.status IN ".$status_open."
 			".$entidade." ";
 
-			$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+			$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 			$data_ab = $DB->numrows($result_ab);
 
 			$abertos = $data_ab;
@@ -371,7 +369,7 @@ else {
 			FROM `glpi_itilcategories`
 			WHERE id = ".$id_cat_name." ";
 
-			$result_nm = $DB->query($sql_nm);
+			$result_nm = $DB->doQuery($sql_nm);
 			$cat_name = $DB->fetchAssoc($result_nm);
 
 			//listar chamados
@@ -410,7 +408,7 @@ else {
 			AND glpi_tickets.itilcategories_id IN (".$id_cat.")
 			".$entidade."";
 
-		   $result_stat = $DB->query($query_stat);
+		   $result_stat = $DB->doQuery($query_stat);
 
 			$new = $DB->result($result_stat,0,'new') + 0;
 			$assig = $DB->result($result_stat,0,'assig') + 0;
@@ -477,7 +475,7 @@ else {
 			AND glpi_tickets_users.type = 1
 			".$entidade." ";
 
-			$result_user = $DB->query($sql_user);
+			$result_user = $DB->doQuery($sql_user);
 			$row_user = $DB->fetchAssoc($result_user);
 
 			//tecnico
@@ -489,7 +487,7 @@ else {
 			AND glpi_tickets_users.type = 2
 			".$entidade." ";
 
-			$result_tec = $DB->query($sql_tec);
+			$result_tec = $DB->doQuery($sql_tec);
 			$row_tec = $DB->fetchAssoc($result_tec);
 						
 			if($row_tec != '') {

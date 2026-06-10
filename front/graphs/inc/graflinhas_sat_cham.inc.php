@@ -18,7 +18,7 @@ $query_if = "
 SELECT COUNT(id) AS id
 FROM glpi_ticketsatisfactions ";
 
-$result_if = $DB->query($query_if) or die('erro');
+$result_if = $DB->doQuery($query_if) or die('erro');
 $sat_if = $DB->fetchAssoc($result_if);
 
 
@@ -39,7 +39,7 @@ if($interval >= "31") {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resultm = $DB->query($querym) or die('erro');
+	$resultm = $DB->doQuery($querym) or die('erro');
 
 	$contador = $DB->numrows($resultm);
 
@@ -64,7 +64,7 @@ else {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resultm = $DB->query($querym) or die('erro');
+	$resultm = $DB->doQuery($querym) or die('erro');
 
 	$contador = $DB->numrows($resultm);
 
@@ -123,7 +123,7 @@ if($interval >= "31") {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resulta = $DB->query($querya) or die('erro');
+	$resulta = $DB->doQuery($querya) or die('erro');
 
 	$arr_grfa = array();
 	while ($row_result = $DB->fetchAssoc($resulta)){
@@ -147,7 +147,7 @@ else {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resulta = $DB->query($querya) or die('erro');
+	$resulta = $DB->doQuery($querya) or die('erro');
 
 	$arr_grfa = array();
 	while ($row_result = $DB->fetchAssoc($resulta)){
@@ -180,7 +180,7 @@ if($interval >= "31") {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resultf = $DB->query($queryf) or die('erro');
+	$resultf = $DB->doQuery($queryf) or die('erro');
 
 	$arr_grff = array();
 	while ($row_result = $DB->fetchAssoc($resultf)){
@@ -204,7 +204,7 @@ else {
 	GROUP BY month
 	ORDER BY month ";
 
-	$resultf = $DB->query($queryf) or die('erro');
+	$resultf = $DB->doQuery($queryf) or die('erro');
 
 	$arr_grff = array();
 	while ($row_result = $DB->fetchAssoc($resultf)) {
@@ -238,7 +238,7 @@ if($interval >= "31") {
 	GROUP BY month
 	ORDER BY month";
 
-	$result_sat = $DB->query($query_sat) or die('erro');
+	$result_sat = $DB->doQuery($query_sat) or die('erro');
 
 //array with satisfaction average
 $arr_grfsat = array();
@@ -265,7 +265,7 @@ else {
 	GROUP BY month
 	ORDER BY month";
 
-	$result_sat = $DB->query($query_sat) or die('erro');
+	$result_sat = $DB->doQuery($query_sat) or die('erro');
 
 //array with satisfaction average
 $arr_grfsat = array();

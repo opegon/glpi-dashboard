@@ -3,8 +3,6 @@ header('Content-Type: text/xml; charset="utf-8"');
 print '<?xml version="1.0" encoding="utf-8"?>'; 
 
 //define('GLPI_ROOT', '../../../..');
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 global $DB, $sql, $res;
 ?>
@@ -35,7 +33,7 @@ function xmlEscape($string) {
 			  WHERE id IN (SELECT DISTINCT `manufacturers_id` FROM ".$type." )
 			  ORDER BY name ";
 
-	$res = $DB->query($sql);	
+	$res = $DB->doQuery($sql);	
 
 	 while ($row = $DB->fetchAssoc($res)) {
 		echo "<nome id='".$row['id']."'>".xmlEscape($row['name'])."</nome>";    

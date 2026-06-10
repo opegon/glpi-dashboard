@@ -24,7 +24,7 @@ if($interval <= "31") {
 	GROUP BY day
 	ORDER BY day ";
 
-	$resultd = $DB->query($queryd) or die('erro');
+	$resultd = $DB->doQuery($queryd) or die('erro');
 
 	$arr_days = array();
 	
@@ -56,7 +56,7 @@ else {
 	GROUP BY day
 	ORDER BY day ";
 
-	$resultd = $DB->query($queryd) or die('erro');
+	$resultd = $DB->doQuery($queryd) or die('erro');
 	
 	while ($row_result = $DB->fetchAssoc($resultd))
 	{
@@ -95,7 +95,7 @@ if($interval >= "31") {
 		GROUP BY day
 		ORDER BY day ";
 	
-		$resultm = $DB->query($querym) or die('erro m');
+		$resultm = $DB->doQuery($querym) or die('erro m');
 		$row_result2 = $DB->fetchAssoc($resultm);
 	
 		$v_row_result = $row_result['day'];
@@ -125,7 +125,7 @@ else {
 		GROUP BY day
 		ORDER BY day ";
 	
-		$resultm = $DB->query($querym) or die('erro m');
+		$resultm = $DB->doQuery($querym) or die('erro m');
 		$row_result2 = $DB->fetchAssoc($resultm);
 	
 		$v_row_result = $row_result['day'];
@@ -163,7 +163,7 @@ if($interval >= "31") {
 	GROUP BY day
 	ORDER BY day ";
 	
-	$resultf = $DB->query($queryf) or die('erro f');
+	$resultf = $DB->doQuery($queryf) or die('erro f');
 	
 	while ($row_result = $DB->fetchAssoc($resultf)) {
 	
@@ -197,7 +197,7 @@ else {
 		GROUP BY day
 		ORDER BY day ";
 	
-		$resultf = $DB->query($queryf) or die('erro f');
+		$resultf = $DB->doQuery($queryf) or die('erro f');
 		$row_result2 = $DB->fetchAssoc($resultf);
 	
 		$v_row_result = $row_result['day'];

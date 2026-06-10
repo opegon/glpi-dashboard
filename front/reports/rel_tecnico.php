@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -87,7 +85,7 @@ else {
 <?php
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -121,7 +119,7 @@ SELECT DISTINCT glpi_users.`id` AS id , glpi_users.`firstname` AS name, glpi_use
 ".$entidade_u."
 ORDER BY name ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 
 ?>
 <div id='content' >
@@ -178,7 +176,7 @@ a:hover { color: #000099; }
 		<?php
 		
 		// lista de técnicos
-		$res_tec = $DB->query($sql_tec);
+		$res_tec = $DB->doQuery($sql_tec);
 		$arr_tec = array();
 		$arr_tec[0] = "-- ". __('Select a technician','dashboard') . " --" ;
 		
@@ -308,7 +306,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 	
-	$result_cham = $DB->query($sql_cham);
+	$result_cham = $DB->doQuery($sql_cham);
 	$conta_cons = $DB->numrows($result_cham);
 	$consulta = $conta_cons;
 	
@@ -327,7 +325,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 	
-	$result_cons1 = $DB->query($consulta1);
+	$result_cons1 = $DB->doQuery($consulta1);
 	
 	
 	if($consulta > 0) {
@@ -347,7 +345,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC  " ;
 	
-	$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+	$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 	$data_ab = $DB->fetchAssoc($result_ab);
 	
 	$abertos = $data_ab['total'];
@@ -366,7 +364,7 @@ if($con == "1") {
 	AND glpi_tickets_users.users_id = ".$id_tec."
 	".$entidade." ";
 	
-	$result_sat = $DB->query($query_sat) or die('erro');
+	$result_sat = $DB->doQuery($query_sat) or die('erro');
 	$media = $DB->fetchAssoc($result_sat);
 	
 	$satisfacao = round(($media['media']/5)*100,1);
@@ -403,7 +401,7 @@ if($con == "1") {
 	FROM `glpi_users`
 	WHERE `id` = ".$id_tec." ";
 	
-	$result_nome = $DB->query($sql_nome) ;
+	$result_nome = $DB->doQuery($sql_nome) ;
 	
 	$DB->dataSeek($result_cham, 0);
 	while($row = $DB->fetchAssoc($result_nome)) {
@@ -423,7 +421,7 @@ if($con == "1") {
 	".$entidade_age."
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-   $result_stat = $DB->query($query_stat);
+   $result_stat = $DB->doQuery($query_stat);
 
  	$new = $DB->result($result_stat,0,'new') + 0;
  	$assig = $DB->result($result_stat,0,'assig') + 0;
@@ -442,7 +440,7 @@ if($con == "1") {
 	".$entidade_age."
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-   $result_stat_c = $DB->query($query_stat_c);
+   $result_stat_c = $DB->doQuery($query_stat_c);
    $close = $DB->result($result_stat_c,0,'close');
    
    
@@ -456,7 +454,7 @@ if($con == "1") {
 	".$entidade_age."
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-   $result_stat_s = $DB->query($query_stat_s);
+   $result_stat_s = $DB->doQuery($query_stat_s);
    $solve = $DB->result($result_stat_s,0,'solve') + 0; 	
 		
 	$tech = $row['firstname'] ." ". $row['realname'];
@@ -607,7 +605,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 	AND glpi_tickets_users.`users_id` = glpi_users.id
 	AND glpi_tickets_users.type = 1 ";
 	
-	$result_user = $DB->query($sql_user);			
+	$result_user = $DB->doQuery($sql_user);			
 	$row_user = $DB->fetchAssoc($result_user);
 	
 
@@ -617,7 +615,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 		FROM `glpi_ticketsatisfactions`
 		WHERE glpi_ticketsatisfactions.tickets_id = ". $row['id'] ." ";
 
-		$result_satc = $DB->query($query_satc);
+		$result_satc = $DB->doQuery($query_satc);
 		$satc = $DB->fetchAssoc($result_satc);
 
 		$satc1 = $satc['sat'];

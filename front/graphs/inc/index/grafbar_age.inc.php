@@ -29,7 +29,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_s = $DB->query($sql_s);
+$query_s = $DB->doQuery($sql_s);
 
 $week = $DB->result($query_s,0,'conta');
 
@@ -44,7 +44,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_q = $DB->query($sql_q);
+$query_q = $DB->doQuery($sql_q);
 
 $quinz = $DB->result($query_q,0,'conta');
 
@@ -59,7 +59,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_m = $DB->query($sql_m);
+$query_m = $DB->doQuery($sql_m);
 
 $month = $DB->result($query_m,0,'conta');
 
@@ -74,7 +74,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_m1 = $DB->query($sql_m1);
+$query_m1 = $DB->doQuery($sql_m1);
 
 $month1 = $DB->result($query_m1,0,'conta');
 
@@ -89,7 +89,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_m2 = $DB->query($sql_m2);
+$query_m2 = $DB->doQuery($sql_m2);
 
 $month2 = $DB->result($query_m2,0,'conta');
 
@@ -105,7 +105,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_si = $DB->query($sql_si);
+$query_si = $DB->doQuery($sql_si);
 
 $weeki = $DB->result($query_si,0,'conta');
 
@@ -120,7 +120,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_qi = $DB->query($sql_qi);
+$query_qi = $DB->doQuery($sql_qi);
 
 $quinzi = $DB->result($query_qi,0,'conta');
 
@@ -135,7 +135,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_mi = $DB->query($sql_mi);
+$query_mi = $DB->doQuery($sql_mi);
 
 $monthi = $DB->result($query_mi,0,'conta');
 
@@ -150,7 +150,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_m1i = $DB->query($sql_m1i);
+$query_m1i = $DB->doQuery($sql_m1i);
 
 $month1i = $DB->result($query_m1i,0,'conta');
 
@@ -166,7 +166,7 @@ AND DATE_FORMAT( date, '%Y' ) IN (".$years.")
 ". $entidade ."
 AND status NOT IN (5,6) ";
 
-$query_m2i = $DB->query($sql_m2i);
+$query_m2i = $DB->doQuery($sql_m2i);
 
 $month2i = $DB->result($query_m2i,0,'conta');
 

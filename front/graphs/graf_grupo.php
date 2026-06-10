@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 Session::checkLoginUser();
 Session::checkRight("profile", READ);
@@ -88,7 +86,7 @@ $datahoje = date("Y-m-d");
 
 #entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -99,7 +97,7 @@ if($sel_ent == '' || $sel_ent == -1) {
 	FROM glpi_users
 	WHERE id = ".$_SESSION['glpiID']." ";
 	
-	$res_ent1 = $DB->query($query_ent1);
+	$res_ent1 = $DB->doQuery($query_ent1);
 	$user_ent = $DB->result($res_ent1,0,'entities_id');
 
 	//get all user entities
@@ -128,7 +126,7 @@ FROM `glpi_groups`
 ".$entidade."
 ORDER BY `name` ASC ";
 
-$result_grp = $DB->query($sql_grp);
+$result_grp = $DB->doQuery($sql_grp);
 $grp = $DB->fetchAssoc($result_grp);
 
 
@@ -155,7 +153,7 @@ function dropdown( $name, array $options, $selected=null )
 }
 
 
-$res_grp = $DB->query($sql_grp);
+$res_grp = $DB->doQuery($sql_grp);
 $arr_grp = array();
 $arr_grp[0] = "-- ". __('Select a group','dashboard') . " --" ;
 
@@ -282,7 +280,7 @@ SELECT id, name
 FROM `glpi_groups`
 WHERE id = ".$id_grp." ";
 
-$result_nm = $DB->query($sql_nm);
+$result_nm = $DB->doQuery($sql_nm);
 $grp_name = $DB->fetchAssoc($result_nm);
 
 //quant de chamados
@@ -296,7 +294,7 @@ AND glpi_tickets.is_deleted = 0
 AND glpi_tickets.date ".$datas."
 ". $entidade_age ." ";
 
-$result_quant = $DB->query($query_quant);
+$result_quant = $DB->doQuery($query_quant);
 $total = $DB->fetchAssoc($result_quant);
 
 echo '<div id="entidade" class="col-md-12 col-sm-12 fluid" >';

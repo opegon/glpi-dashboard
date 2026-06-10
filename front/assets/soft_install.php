@@ -10,7 +10,7 @@ GROUP BY name
 ORDER BY conta DESC
 LIMIT 10 ";
 		
-$result_os = $DB->query($query_os) or die('erro');
+$result_os = $DB->doQuery($query_os) or die('erro');
 $arr_grf_os = array();
 
 while ($row_result = $DB->fetchAssoc($result_os))		

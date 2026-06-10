@@ -11,7 +11,7 @@ ORDER BY count( glpi_softwares.id ) DESC
 LIMIT 10 ";
 
 		
-$result_os = $DB->query($query_os) or die('erro');
+$result_os = $DB->doQuery($query_os) or die('erro');
 
 $arr_grf_os = array();
 

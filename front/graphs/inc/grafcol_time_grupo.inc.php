@@ -21,7 +21,7 @@ GROUP BY ggt.groups_id
 ORDER BY quant DESC
 LIMIT 0, 20 ";
 
-$result_grp = $DB->query($query_grp);
+$result_grp = $DB->doQuery($query_grp);
 
 $arr_grft2 = array();
 
@@ -38,7 +38,7 @@ while ($row = $DB->fetchAssoc($result_grp)) {
 	AND closedate IS NOT NULL
 	AND gt.id = ggt.tickets_id ";
 	
-	$result2 = $DB->query($query2) or die('erro');
+	$result2 = $DB->doQuery($query2) or die('erro');
 	
 	$row_result = $DB->fetchAssoc($result2);		
 		 			

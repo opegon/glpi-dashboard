@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB, $con;
@@ -21,7 +19,7 @@ else {
     
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -32,7 +30,7 @@ if($sel_ent == '' || $sel_ent == -1) {
 	FROM glpi_users
 	WHERE id = ".$_SESSION['glpiID']." ";
 	
-	$res_ent1 = $DB->query($query_ent1);
+	$res_ent1 = $DB->doQuery($query_ent1);
 	$user_ent = $DB->result($res_ent1,0,'entities_id');
 
 	$entities = $_SESSION['glpiactiveentities'];										
@@ -206,7 +204,7 @@ if(isset($_GET['con'])) {
 		GROUP BY name
 		ORDER BY total DESC";
 		
-		$result_tec = $DB->query($sql_tec);	
+		$result_tec = $DB->doQuery($sql_tec);	
 		$conta_cons = $DB->numrows($result_tec);
 				
 		echo "<div class='well info_box fluid col-md-12 report' style='margin-left: -1px;'>";
@@ -239,7 +237,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.is_deleted = 0
 			AND glpi_tickets.date ".$datas2." ";
 			
-			$result_cham = $DB->query($sql_cham) or die ("erro_cham");
+			$result_cham = $DB->doQuery($sql_cham) or die ("erro_cham");
 			$data_cham = $DB->fetchAssoc($result_cham);
 			
 			$chamados = $data_cham['total'];
@@ -254,7 +252,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.status NOT IN ".$status_closed."
 			AND glpi_tickets.date ".$datas2." ";
 			
-			$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+			$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 			$data_ab = $DB->fetchAssoc($result_ab);
 			
 			$abertos = $data_ab['total'];
@@ -269,7 +267,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.status = 5
 			AND glpi_tickets.solvedate ".$datas2." ";
 			
-			$result_sol = $DB->query($sql_sol) or die ("erro_ab");
+			$result_sol = $DB->doQuery($sql_sol) or die ("erro_ab");
 			$data_sol = $DB->fetchAssoc($result_sol);
 			
 			$solucionados = $data_sol['total'];
@@ -284,7 +282,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.status = 6
 			AND glpi_tickets.closedate ".$datas2." ";
 			
-			$result_clo = $DB->query($sql_clo) or die ("erro_ab");
+			$result_clo = $DB->doQuery($sql_clo) or die ("erro_ab");
 			$data_clo = $DB->fetchAssoc($result_clo);
 			
 			$fechados = $data_clo['total'];
@@ -298,7 +296,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.status = 4
 			AND glpi_tickets.closedate ".$datas2." ";
 			
-			$result_pen = $DB->query($sql_pen) or die ("erro_pen");
+			$result_pen = $DB->doQuery($sql_pen) or die ("erro_pen");
 			$data_pen = $DB->fetchAssoc($result_pen);
 			
 			$pendentes = $data_pen['total'];*/
@@ -322,7 +320,7 @@ if(isset($_GET['con'])) {
 			)
 			AND glpi_entities.id = ".$id_ent['id']."  " ;
 			
-			$result_due = $DB->query($sql_due) or die ("erro_late");
+			$result_due = $DB->doQuery($sql_due) or die ("erro_late");
 			$data_due = $DB->fetchAssoc($result_due);
 			 
 			$atrasados = $data_due['total'];
@@ -336,7 +334,7 @@ if(isset($_GET['con'])) {
 			AND glpi_tickets.status <> 6			
 			AND glpi_tickets.date < '".$data_ini." 00:00:00' ";
 			
-			$result_bac = $DB->query($sql_bac) or die ("erro_ab");
+			$result_bac = $DB->doQuery($sql_bac) or die ("erro_ab");
 			$data_bac = $DB->fetchAssoc($result_bac);
 			
 			$back_ac = $data_bac['total'];		

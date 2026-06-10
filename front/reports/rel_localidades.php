@@ -1,6 +1,4 @@
 <?php
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -21,7 +19,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -211,7 +209,7 @@ AND glpi_tickets.date ".$datas2."
 GROUP BY name
 ORDER BY total DESC ";			
 
-$result_loc = $DB->query($sql_loc);	
+$result_loc = $DB->doQuery($sql_loc);	
 $conta_cons = $DB->numrows($result_loc);
 //$chamados = $data_cham['total'];	
 
@@ -243,7 +241,7 @@ AND glpi_locations.id = ".$id_loc['id']."
 AND glpi_tickets.date ".$datas2."
 ". $entidade ."  ";
 
-$result_cham = $DB->query($sql_cham) or die ("erro_cham");
+$result_cham = $DB->doQuery($sql_cham) or die ("erro_cham");
 $data_cham = $DB->fetchAssoc($result_cham);
 
 $chamados = $data_cham['total'];
@@ -259,7 +257,7 @@ AND glpi_tickets.status NOT IN ".$status_close."
 AND glpi_tickets.date ".$datas2."
 ". $entidade ."  ";
 
-$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 $data_ab = $DB->fetchAssoc($result_ab);
 
 $abertos = $data_ab['total'];
@@ -275,7 +273,7 @@ AND glpi_tickets.status = 5
 AND glpi_tickets.date ".$datas2."
 ". $entidade ."  ";
 
-$result_sol = $DB->query($sql_sol) or die ("erro_ab");
+$result_sol = $DB->doQuery($sql_sol) or die ("erro_ab");
 $data_sol = $DB->fetchAssoc($result_sol);
 
 $solucionados = $data_sol['total'];
@@ -291,7 +289,7 @@ AND glpi_tickets.status = 6
 AND glpi_tickets.date ".$datas2."
 ". $entidade ."  ";
 
-$result_clo = $DB->query($sql_clo) or die ("erro_ab");
+$result_clo = $DB->doQuery($sql_clo) or die ("erro_ab");
 $data_clo = $DB->fetchAssoc($result_clo);
 
 $fechados = $data_clo['total'];

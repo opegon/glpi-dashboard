@@ -8,7 +8,7 @@ AND is_template = 0
 ".$ent_phone."
 ORDER BY id ASC ";
 	
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 	
 echo ' 
 <table cellpadding="0" cellspacing="0" border="0" class="display" id="phone_report">
@@ -30,23 +30,23 @@ while ($row = $DB->fetchAssoc($result2))
 {		
 	
 	$sql_state = "SELECT name FROM glpi_states WHERE id = ".$row['states_id']." ";
-	$res_state = $DB->query($sql_state);
+	$res_state = $DB->doQuery($sql_state);
 	$state = $DB->result($res_state,0,'name');
 	
 	$sql_fab = "SELECT name FROM glpi_manufacturers WHERE id = ".$row['manufacturers_id']." ";
-	$res_fab = $DB->query($sql_fab);
+	$res_fab = $DB->doQuery($sql_fab);
 	$fab = $DB->result($res_fab,0,'name');
 	
 	$sql_type = "SELECT name FROM glpi_phonetypes WHERE id = ".$row['phonetypes_id']." ";
-	$res_type = $DB->query($sql_type);
+	$res_type = $DB->doQuery($sql_type);
 	$type = $DB->result($res_type,0,'name');
 	
 	$sql_model = "SELECT name FROM glpi_phonemodels WHERE id = ".$row['phonemodels_id']." ";
-	$res_model = $DB->query($sql_model);
+	$res_model = $DB->doQuery($sql_model);
 	$model = $DB->result($res_model,0,'name');
 	
 	$sql_group = "SELECT name FROM glpi_groups WHERE id = ".$row['groups_id']." ";
-	$res_group = $DB->query($sql_group);
+	$res_group = $DB->doQuery($sql_group);
 	$group = $DB->result($res_group,0,'name');
 
 	echo '<tr>

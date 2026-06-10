@@ -1,7 +1,5 @@
 <?php
 define('GLPI_ROOT', '../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;
 
@@ -10,7 +8,7 @@ Session::checkRight("profile", READ);
 
 # years in index
 $sql_y = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'num_years' AND users_id = ".$_SESSION['glpiID']."";
-$result_y = $DB->query($sql_y);
+$result_y = $DB->doQuery($sql_y);
 $num_years = $DB->result($result_y,0,'value');
 
 if($num_years == '') {
@@ -20,7 +18,7 @@ if($num_years == '') {
 
 # colot theme
 $sql_theme = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'theme' AND users_id = ".$_SESSION['glpiID']."";
-$result_theme = $DB->query($sql_theme);
+$result_theme = $DB->doQuery($sql_theme);
 $theme = $DB->result($result_theme,0,'value');
 
 if($theme == '') {
@@ -163,7 +161,7 @@ if($num_years > 1) {
 	
 }
 
-$result_y = $DB->query($query_y);
+$result_y = $DB->doQuery($query_y);
 
 //numero de anos para eixos Y
 $conta_y = $DB->numrows($result_y);
@@ -191,7 +189,7 @@ $sql_ano =	"SELECT COUNT(glpi_tickets.id) as total
       WHERE glpi_tickets.is_deleted = '0' 
       AND DATE_FORMAT( glpi_tickets.date, '%Y' ) IN (".$years.") ";
 
-$result_ano = $DB->query($sql_ano);
+$result_ano = $DB->doQuery($sql_ano);
 $total_ano = $DB->fetchAssoc($result_ano);
 
       
@@ -202,7 +200,7 @@ $sql_mes =	"SELECT COUNT(glpi_tickets.id) as total
       WHERE glpi_tickets.date LIKE '$month%'      
       AND glpi_tickets.is_deleted = '0' ";
 
-$result_mes = $DB->query($sql_mes);
+$result_mes = $DB->doQuery($sql_mes);
 $total_mes = $DB->fetchAssoc($result_mes);
 
 //chamados dia
@@ -212,7 +210,7 @@ $sql_hoje =	"SELECT COUNT(glpi_tickets.id) as total
       WHERE glpi_tickets.date like '$hoje%'      
       AND glpi_tickets.is_deleted = '0'";
 
-$result_hoje = $DB->query($sql_hoje);
+$result_hoje = $DB->doQuery($sql_hoje);
 $total_hoje = $DB->fetchAssoc($result_hoje);
 
 // total users
@@ -221,7 +219,7 @@ FROM `glpi_users`
 WHERE is_deleted = 0
 AND is_active = 1";
 
-$result_users = $DB->query($sql_users);
+$result_users = $DB->doQuery($sql_users);
 $total_users = $DB->fetchAssoc($result_users);
 
 ?>
@@ -372,7 +370,7 @@ setTimeout(function(){
 				ORDER BY id DESC
 				LIMIT 10 ";
             
-            $result_wid = $DB->query($query_wid);			            
+            $result_wid = $DB->doQuery($query_wid);			            
             
             ?>    
               <table id="last_tickets" class="table table-hover table-bordered table-condensed" >
@@ -418,7 +416,7 @@ setTimeout(function(){
 				ORDER BY tick DESC
 				LIMIT 10 ";
             
-            $result_op = $DB->query($query_op);			            
+            $result_op = $DB->doQuery($query_op);			            
             
             ?>    
               <table id="open_tickets" class="table table-hover table-bordered table-condensed" >
@@ -460,7 +458,7 @@ setTimeout(function(){
 				ORDER BY `glpi_events`.id DESC
 				LIMIT 10 ";   
 					
-				$result_evt = $DB->query($query_evt);
+				$result_evt = $DB->doQuery($query_evt);
 				$number = $DB->numrows($result_evt);
 				
 				function tipo($type) {
@@ -588,7 +586,7 @@ setTimeout(function(){
 				WHERE id IN ('".$ids2."')
 				ORDER BY name"; 
 				
-				$result_name = $DB->query($query_name); 
+				$result_name = $DB->doQuery($query_name); 
 				$num_users = $DB->numrows($result_name);          
 				            
 				?>    

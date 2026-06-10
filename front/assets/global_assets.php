@@ -13,7 +13,7 @@ foreach($arr_assets as $asset) {
 	AND is_template = 0
 	".$ent_global." ";
 		
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$total = $DB->result($result,0,'id');
 	
 	$arr_totals[$asset] = $total;

@@ -22,7 +22,7 @@ GROUP BY uid
 ORDER BY conta DESC
 LIMIT 10 ";
 
-$query_grp_b = $DB->query($sql_grpb);
+$query_grp_b = $DB->doQuery($sql_grpb);
 
 
 echo "

@@ -1,14 +1,12 @@
 <?php
 
 define('GLPI_ROOT', '../../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;  
 
 //check if exists google maps api key
 $query_key = "SELECT * FROM glpi_plugin_dashboard_config WHERE name = 'map_key'"; 
-$res_key = $DB->query($query_key);
+$res_key = $DB->doQuery($query_key);
 $api_key = $DB->result($res_key,0,'value'); 
 
 ?>
@@ -81,14 +79,14 @@ $api_key = $DB->result($res_key,0,'value');
 						VALUES ('map_key', '$key', 'xxx') 
 						ON DUPLICATE KEY UPDATE value='$key'";			 
 					
-					$DB->query($insert) or die ("error inserting API key");
+					$DB->doQuery($insert) or die ("error inserting API key");
 					
 					echo "<meta HTTP-EQUIV='refresh' CONTENT='0;URL=\"map_key.php\"'>";			
 				}	
 				
 				if(isset($_POST['key']) && $_POST['key'] == '') {
 					$query = "DELETE FROM glpi_plugin_dashboard_config WHERE name = 'map_key'";
-					$result = $DB->query($query);
+					$result = $DB->doQuery($query);
 				}
 			}		
 		

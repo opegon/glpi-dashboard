@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -25,7 +23,7 @@ if(!isset($_REQUEST['sel_ent']) || $_REQUEST['sel_ent'] == 0) {
 
 	// entity
 	$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-	$result_e = $DB->query($sql_e);
+	$result_e = $DB->doQuery($sql_e);
 	$sel_ent = $DB->result($result_e,0,'value');
 	
 	//select entity
@@ -140,7 +138,7 @@ else {
 									<?php
 										//seleciona entidade
 										$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-										$result_e = $DB->query($sql_e);
+										$result_e = $DB->doQuery($sql_e);
 										$sel_ent = $DB->result($result_e,0,'value');
 		
 										if($sel_ent == '' || $sel_ent == -1) {
@@ -160,7 +158,7 @@ else {
 										WHERE id IN (".$ents.")
 										ORDER BY `name` ASC ";
 		
-										$result_ent = $DB->query($sql_ent);
+										$result_ent = $DB->doQuery($sql_ent);
 		
 										$arr_ent = array();
 										$arr_ent[-1] = "-- ". __('Select a entity', 'dashboard') . " --" ;
@@ -239,7 +237,7 @@ else {
 					FROM `glpi_entities`
 					WHERE id = ".$sel_ent."";
 				
-					$result_nm = $DB->query($sql_nm);
+					$result_nm = $DB->doQuery($sql_nm);
 					$ent_name = $DB->fetchAssoc($result_nm);
 				}
 
@@ -283,7 +281,7 @@ else {
 		GROUP BY id
 		ORDER BY total DESC ";			
 		
-		$result_cat = $DB->query($sql_cat);				
+		$result_cat = $DB->doQuery($sql_cat);				
 			
 echo "<div class='well info_box fluid col-md-12 col-sm-12 report' style='margin-left: -1px;'>\n";		
 
@@ -315,7 +313,7 @@ echo "
 				AND glpi_tickets.itilcategories_id = ".$row['id']."
 				".$entidade." ";
 				
-				$result_cham = $DB->query($sql_cham);
+				$result_cham = $DB->doQuery($sql_cham);
 				$data_cham = $DB->fetchAssoc($result_cham);
 				$chamados = $data_cham['total'];			
 				
@@ -329,7 +327,7 @@ echo "
 				AND glpi_tickets.itilcategories_id = ".$row['id']."
 				".$entidade." ";
 				
-				$result_abe = $DB->query($sql_abe);	
+				$result_abe = $DB->doQuery($sql_abe);	
 				$data_abe = $DB->fetchAssoc($result_abe);
 				$abertos = $data_abe['total'];	
 				
@@ -343,7 +341,7 @@ echo "
 				AND glpi_tickets.itilcategories_id = ".$row['id']."
 				".$entidade." ";
 				
-				$result_sol = $DB->query($sql_sol);	
+				$result_sol = $DB->doQuery($sql_sol);	
 				$data_sol = $DB->fetchAssoc($result_sol);
 				$solucionados = $data_sol['total'];
 				
@@ -357,7 +355,7 @@ echo "
 				AND glpi_tickets.itilcategories_id = ".$row['id']."
 				".$entidade." ";
 				
-				$result_fech = $DB->query($sql_fech);	
+				$result_fech = $DB->doQuery($sql_fech);	
 				$data_fech = $DB->fetchAssoc($result_fech);
 				$fechados = $data_fech['total'];							
 				

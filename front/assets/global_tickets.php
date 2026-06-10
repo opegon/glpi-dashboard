@@ -13,7 +13,7 @@ GROUP BY glpi_items_tickets.`itemtype` , glpi_items_tickets.`items_id`
 ORDER BY conta DESC
 LIMIT 100  ";
 
-$result_os = $DB->query($query_os) or die('erro_global');
+$result_os = $DB->doQuery($query_os) or die('erro_global');
 
 
 $arr_grf_os = array();
@@ -53,7 +53,7 @@ while ($row_result = $DB->fetchAssoc($result_os))
 	FROM glpi_".$name."
 	WHERE id = ".$id." ";
 			
-	$result = $DB->query($query) or die('erro');
+	$result = $DB->doQuery($query) or die('erro');
 	
 	while ($row = $DB->fetchAssoc($result))
 	{

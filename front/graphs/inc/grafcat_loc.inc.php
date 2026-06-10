@@ -23,7 +23,7 @@ LIMIT 5
 ";
 
 
-$result4 = $DB->query($query4) or die('erro');
+$result4 = $DB->doQuery($query4) or die('erro');
 
 $arr_grf4 = array();
 while ($row_result = $DB->fetchAssoc($result4)){

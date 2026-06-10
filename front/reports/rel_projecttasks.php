@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -30,7 +28,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -177,7 +175,7 @@ WHERE glpi_projects.id = ".$pro_id."
 ".$entidade."
 ORDER BY date DESC ";
 
-$result_pro = $DB->query($sql_pro);
+$result_pro = $DB->doQuery($sql_pro);
 $project = $DB->result($result_pro,0,'name');
 
 // tasks
@@ -188,7 +186,7 @@ WHERE glpi_projecttasks.projects_id = ".$pro_id."
 ".$entidade."
 ORDER BY date DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 $conta_cons = $DB->numrows($result_cham);
 $consulta = $conta_cons;

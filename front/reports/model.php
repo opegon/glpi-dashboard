@@ -3,8 +3,6 @@ header('Content-Type: text/xml; charset="utf-8"');
 print '<?xml version="1.0" encoding="utf-8"?>'; 
 
 //define('GLPI_ROOT', '../../../..');
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 global $DB, $sql, $res;
 ?>
@@ -41,7 +39,7 @@ if($type != 'software') {
 								WHERE gc.manufacturers_id = ".$manufac." )
 				ORDER BY name";
 
-	$res = $DB->query($sql);	
+	$res = $DB->doQuery($sql);	
 
 	 while ($row = $DB->fetchAssoc($res)) {
 		echo "<nome id='".$row['id']."'>" . xmlEscape($row['name']) . "</nome>";    
@@ -56,7 +54,7 @@ else {
 			AND `is_deleted` = 0
 			ORDER BY `glpi_softwares`.`name` ASC ";
 
-	$res = $DB->query($sql);	
+	$res = $DB->doQuery($sql);	
 
 	 while ($row = $DB->fetchAssoc($res)) {
 		echo "<nome id='".$row['id']."'>" . xmlEscape($row['name']) . "</nome>";    

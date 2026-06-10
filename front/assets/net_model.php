@@ -7,7 +7,7 @@ WHERE `is_deleted` = 0
 AND `networkequipmentmodels_id` = 0
 ".$ent_net." ";
 
-$result = $DB->query($query_unk) or die('erro');
+$result = $DB->doQuery($query_unk) or die('erro');
 $unk = $DB->result($result,0,'total');
 
 
@@ -21,7 +21,7 @@ GROUP BY glpi_networkequipmentmodels.name
 ORDER BY count( glpi_networkequipments.id ) DESC ";
 
 		
-$result_os = $DB->query($query_os) or die('erro');
+$result_os = $DB->doQuery($query_os) or die('erro');
 
 $arr_grf_os = array();
 

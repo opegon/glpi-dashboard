@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 global $DB;
 
@@ -171,7 +169,7 @@ function dropdown( $name, array $options, $selected=null )
 			
 			//select user entities
 			$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-			$result_e = $DB->query($sql_e);
+			$result_e = $DB->doQuery($sql_e);
 			$sel_ent = $DB->result($result_e,0,'value');
 			
 			if($sel_ent == '' || $sel_ent == -1) {
@@ -193,7 +191,7 @@ function dropdown( $name, array $options, $selected=null )
 			WHERE id IN (".$ents.")
 			ORDER BY cname ASC ";
 			
-			$result_ent = $DB->query($sql_ent);
+			$result_ent = $DB->doQuery($sql_ent);
 			
 			$arr_ent = array();
 			$arr_ent[-1] = "-----" ;
@@ -275,7 +273,7 @@ function dropdown( $name, array $options, $selected=null )
 			FROM glpi_tickets
 			ORDER BY status ASC";
 			
-			$result_sta = $DB->query($sql_sta);
+			$result_sta = $DB->doQuery($sql_sta);
 			
 			$arr_sta = array();
 			$arr_sta[0] = "-----";
@@ -332,7 +330,7 @@ function dropdown( $name, array $options, $selected=null )
 			FROM glpi_itilcategories
 			ORDER BY name ASC ";
 			
-			$result_cat = $DB->query($sql_cat);
+			$result_cat = $DB->doQuery($sql_cat);
 			
 			$arr_cat = array();
 			$arr_cat[0] = "-----" ;
@@ -399,7 +397,7 @@ function dropdown( $name, array $options, $selected=null )
 			FROM glpi_requesttypes
 			ORDER BY id ASC ";
 			
-			$result_req = $DB->query($sql_req);
+			$result_req = $DB->doQuery($sql_req);
 			
 			$arr_req = array();
 			$arr_req[0] = "-----";
@@ -512,7 +510,7 @@ if($con == "1") {
 	AND glpi_tickets.type LIKE '%".$id_tip."'
 	ORDER BY id DESC ";
 	
-	$result_cham = $DB->query($sql_cham);
+	$result_cham = $DB->doQuery($sql_cham);
 	
 	$consulta1 = 
 	"SELECT glpi_tickets.id AS total
@@ -527,7 +525,7 @@ if($con == "1") {
 	AND glpi_tickets.itilcategories_id LIKE '%".$id_cat."'
 	AND glpi_tickets.type LIKE '%".$id_tip."' ";
 	
-	$result_cons1 = $DB->query($consulta1);
+	$result_cons1 = $DB->doQuery($consulta1);
 	$conta_cons = $DB->numrows($result_cons1);
 	
 	$consulta = $conta_cons;
@@ -540,7 +538,7 @@ if($consulta > 0) {
 	FROM `glpi_entities`
 	WHERE id = ".$id_ent."";
 	
-	$result_nm = $DB->query($sql_nm);
+	$result_nm = $DB->doQuery($sql_nm);
 	$ent_name = $DB->fetchAssoc($result_nm);	
 	
 	//count by status
@@ -563,7 +561,7 @@ if($consulta > 0) {
 	AND glpi_tickets.itilcategories_id LIKE '%".$id_cat."'
 	AND glpi_tickets.type LIKE '%".$id_tip."' ";
 	
-	 $result_stat = $DB->query($query_stat);
+	 $result_stat = $DB->doQuery($query_stat);
 	
 	$new = $DB->result($result_stat,0,'new') + 0;
 	$assig = $DB->result($result_stat,0,'assig') + 0;
@@ -651,7 +649,7 @@ if($consulta > 0) {
 		AND glpi_tickets_users.`users_id` = glpi_users.id
 		AND glpi_tickets_users.type = 1 ";
 	
-		$result_user = $DB->query($sql_user);
+		$result_user = $DB->doQuery($sql_user);
 				
 		$row_user = $DB->fetchAssoc($result_user);
 					
@@ -663,7 +661,7 @@ if($consulta > 0) {
 		AND glpi_tickets_users.`users_id` = glpi_users.id
 		AND glpi_tickets_users.type = 2 ";
 		
-		$result_tec = $DB->query($sql_tec);	
+		$result_tec = $DB->doQuery($sql_tec);	
 		$row_tec = $DB->fetchAssoc($result_tec);
 			
 			
@@ -673,7 +671,7 @@ if($consulta > 0) {
 		WHERE glpi_tickets.requesttypes_id = glpi_requesttypes.`id`
 		AND glpi_tickets.id = ". $row['id'] ." ";
 		
-		$result_req = $DB->query($sql_req);	
+		$result_req = $DB->doQuery($sql_req);	
 		$row_req = $DB->fetchAssoc($result_req);
 			
 			
@@ -683,7 +681,7 @@ if($consulta > 0) {
 		WHERE glpi_tickets.itilcategories_id = glpi_itilcategories.`id`
 		AND glpi_tickets.id = ". $row['id'] ." ";
 		
-		$result_cat = $DB->query($sql_cat);	
+		$result_cat = $DB->doQuery($sql_cat);	
 		$row_cat = $DB->fetchAssoc($result_cat);
 				
 		//check time_to_resolve	
@@ -692,7 +690,7 @@ if($consulta > 0) {
 		WHERE glpi_tickets.is_deleted = 0
 		AND glpi_tickets.id = ". $row['id'] ." ";
 				
-		$result_due = $DB->query($sql_due);
+		$result_due = $DB->doQuery($sql_due);
 		$row_due = $DB->fetchAssoc($result_due);
 	
 			

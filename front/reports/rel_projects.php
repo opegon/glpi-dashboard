@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -30,7 +28,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -201,7 +199,7 @@ WHERE glpi_projects.date ". $datas2 ."
 ".$entidade."
 ORDER BY id ASC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 $conta_cons = $DB->numrows($result_cham);
 
@@ -244,7 +242,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 	FROM glpi_projectstates
 	WHERE id = ".$row['projectstates_id']." ";
 
-	$result_stat = $DB->query($sql_stat) ;
+	$result_stat = $DB->doQuery($sql_stat) ;
 	$row_stat = $DB->fetchAssoc($result_stat);
 
 	//tasks
@@ -253,17 +251,17 @@ while($row = $DB->fetchAssoc($result_cham)){
 	FROM glpi_projecttasks
 	WHERE projects_id = ".$row['id']." ";
 
-	$result_task = $DB->query($sql_task) ;
+	$result_task = $DB->doQuery($sql_task) ;
 	$row_task = $DB->fetchAssoc($result_task);
 
 	//planned time
 	$sql_time = "SELECT TIMESTAMPDIFF(SECOND,plan_start_date,plan_end_date) AS time FROM glpi_projects WHERE id = ".$row['id']."";
-	$res_time = $DB->query($sql_time);
+	$res_time = $DB->doQuery($sql_time);
 	$plan_time = $DB->result($res_time,0,'time');
 
 	//real time
 	$sql_timer = "SELECT TIMESTAMPDIFF(SECOND,plan_start_date,NOW()) AS timer FROM glpi_projects WHERE id = ".$row['id']."";
-	$res_timer = $DB->query($sql_timer);
+	$res_timer = $DB->doQuery($sql_timer);
 	$plan_timer = $DB->result($res_timer,0,'timer');
 
 

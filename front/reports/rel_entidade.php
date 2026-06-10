@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -135,7 +133,7 @@ else {
 
 										//seleciona entidade
 										$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-										$result_e = $DB->query($sql_e);
+										$result_e = $DB->doQuery($sql_e);
 										$sel_ent = $DB->result($result_e,0,'value');
 
 										if($sel_ent == '' || $sel_ent == -1) {
@@ -155,7 +153,7 @@ else {
 										WHERE id IN (".$ents.")
 										ORDER BY `name` ASC ";
 
-										$result_ent = $DB->query($sql_ent);
+										$result_ent = $DB->doQuery($sql_ent);
 
 										$arr_ent = array();
 										$arr_ent[-1] = "-- ". __('Select a entity', 'dashboard') . " --" ;
@@ -273,7 +271,7 @@ else {
 		AND status IN ".$status."
 		ORDER BY id DESC ";
 
-		$result_cham = $DB->query($sql_cham);
+		$result_cham = $DB->doQuery($sql_cham);
 
 
 		$consulta1 =
@@ -284,7 +282,7 @@ else {
 		AND glpi_tickets.date ".$datas2."
 		AND glpi_tickets.status IN ".$status." ";
 
-		$result_cons1 = $DB->query($consulta1);
+		$result_cons1 = $DB->doQuery($consulta1);
 
 		$conta_cons = $DB->numrows($result_cons1);
 		$consulta = $conta_cons;
@@ -300,7 +298,7 @@ else {
 		AND glpi_tickets.date ".$datas2."
 		AND glpi_tickets.status IN ".$status_open ;
 
-		$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+		$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 		$data_ab = $DB->numrows($result_ab);
 
 		$abertos = $data_ab;
@@ -335,7 +333,7 @@ else {
 		FROM `glpi_entities`
 		WHERE id = ".$id_ent."";
 
-		$result_nm = $DB->query($sql_nm);
+		$result_nm = $DB->doQuery($sql_nm);
 		$ent_name = $DB->fetchAssoc($result_nm);
 
 		//total time		
@@ -343,7 +341,7 @@ else {
 		while($row = $DB->fetchAssoc($result_cham)){
 
 		$sql = "SELECT ( TIMESTAMPDIFF(SECOND , date, solvedate ) ) AS time FROM glpi_tickets WHERE id = ".$row['id']." ";
-		$result = $DB->query($sql);
+		$result = $DB->doQuery($sql);
 
 			while($row_t = $DB->fetchAssoc($result)) {
 
@@ -370,7 +368,7 @@ else {
 		".$entidade."
 		AND glpi_tickets.date ".$datas2." ";
 
-		$result_stat = $DB->query($query_stat);
+		$result_stat = $DB->doQuery($query_stat);
 
 	    $new = $DB->result($result_stat,0,'new') + 0;
 	    $assig = $DB->result($result_stat,0,'assig') + 0;
@@ -466,7 +464,7 @@ else {
 				AND glpi_tickets_users.`users_id` = glpi_users.id
 				AND glpi_tickets_users.type = 1 ";
 
-				$result_user = $DB->query($sql_user);
+				$result_user = $DB->doQuery($sql_user);
 				$row_user = $DB->fetchAssoc($result_user);
 
 		//tecnico
@@ -477,7 +475,7 @@ else {
 				AND glpi_tickets_users.`users_id` = glpi_users.id
 				AND glpi_tickets_users.type = 2 ";
 
-				$result_tec = $DB->query($sql_tec);
+				$result_tec = $DB->doQuery($sql_tec);
 				$row_tec = $DB->fetchAssoc($result_tec);
 
 
@@ -486,7 +484,7 @@ else {
 				FROM glpi_itilcategories
 				WHERE id = ".$row['cat']." ";
 
-				$result_cat = $DB->query($sql_cat);
+				$result_cat = $DB->doQuery($sql_cat);
 				$row_cat = $DB->fetchAssoc($result_cat);
 
 
@@ -495,7 +493,7 @@ else {
 				FROM glpi_items_tickets
 				WHERE glpi_items_tickets.tickets_id = ". $row['id'] ."";
 
-				$result_item = $DB->query($sql_item);
+				$result_item = $DB->doQuery($sql_item);
 				$row_item = $DB->fetchAssoc($result_item);
 
 				if($row_item != ''){
@@ -508,7 +506,7 @@ else {
 						FROM glpi_".$type."s
 						WHERE id = ".$row_item['items_id']." ";
 		
-						$result_ass = $DB->query($sql_ass);
+						$result_ass = $DB->doQuery($sql_ass);
 					}
 				} else {
 					$url_type = 0;
@@ -524,7 +522,7 @@ else {
 				AND glpi_tickets.id = ". $row['id'] ."
 				AND glpi_tickets.`requesttypes_id` = glpi_requesttypes.id";
 				
-				$result_source = $DB->query($sql_source);
+				$result_source = $DB->doQuery($sql_source);
 				$row_source = $DB->fetchAssoc($result_source);
 
 

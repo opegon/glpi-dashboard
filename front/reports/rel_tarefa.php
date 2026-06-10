@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -107,7 +105,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -141,7 +139,7 @@ SELECT DISTINCT glpi_users.`id` AS id , glpi_users.`firstname` AS name, glpi_use
 ".$entidade_u."
 ORDER BY name ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $tec = $DB->fetchAssoc($result_tec);
 
 $url = $_SERVER['REQUEST_URI'];
@@ -180,7 +178,7 @@ echo '
 <?php
 
 // lista de técnicos
-$res_tec = $DB->query($sql_tec);
+$res_tec = $DB->doQuery($sql_tec);
 $arr_tec = array();
 $arr_tec[0] = "-- ". __('Select a technician', 'dashboard') . " --" ;
 
@@ -272,7 +270,7 @@ AND glpi_tickettasks.date ". $datas2 ."
 ".$entidade."
 ORDER BY id DESC, begin ASC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 
 $consulta1 =
@@ -286,7 +284,7 @@ AND glpi_tickettasks.date ". $datas2 ."
 ".$entidade."
 ORDER BY id DESC ";
 
-$result_cons1 = $DB->query($consulta1);
+$result_cons1 = $DB->doQuery($consulta1);
 $conta_cons = $DB->numrows($result_cons1);
 $consulta = $conta_cons;
 
@@ -299,7 +297,7 @@ SELECT `firstname` , `realname`, `name`
 FROM `glpi_users`
 WHERE `id` = ".$id_tec." ";
 
-$result_nome = $DB->query($sql_nome) ;
+$result_nome = $DB->doQuery($sql_nome) ;
 
 
 //total time of tasks
@@ -353,7 +351,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 					WHERE gtu.tickets_id = ".$row['id']."
 					AND gtu.users_id = gu.id
 					AND gtu.type = 1 ";
-	$result_req = $DB->query($sql_req);
+	$result_req = $DB->doQuery($sql_req);
 	$req = $DB->fetchAssoc($result_req);
 	
 	echo "

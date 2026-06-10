@@ -8,7 +8,7 @@ AND `manufacturers_id` = 0
 AND is_template = 0 
 ".$ent_print." ";
 
-$result = $DB->query($query_unk) or die('erro');
+$result = $DB->doQuery($query_unk) or die('erro');
 $unk = $DB->result($result,0,'total');
 
 
@@ -23,7 +23,7 @@ GROUP BY glpi_manufacturers.name
 ORDER BY count( glpi_printers.id ) DESC ";
 
 		
-$result_os = $DB->query($query_os) or die('erro');
+$result_os = $DB->doQuery($query_os) or die('erro');
 
 $arr_grf_os = array();
 

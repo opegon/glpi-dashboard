@@ -8,7 +8,7 @@ AND gtu.type = 2
 AND gt.is_deleted = 0
 AND gt.id = gtu.tickets_id" ;
 
-$resulta = $DB->query($sql);
+$resulta = $DB->doQuery($sql);
 $abertos = $DB->result($resulta,0,'total');
 
 //$abertos = $data; 
@@ -18,7 +18,7 @@ $query_u = "
 INSERT IGNORE INTO glpi_plugin_dashboard_notify (users_id, quant, type) 
 VALUES ('". $_SESSION['glpiID'] ."', '" . $init ."', '0' )  ";
 
-$result_u = $DB->query($query_u);
+$result_u = $DB->doQuery($query_u);
 
 
 $query = "SELECT users_id, quant, type 
@@ -26,7 +26,7 @@ FROM glpi_plugin_dashboard_notify
 WHERE users_id = ". $_SESSION['glpiID'] ."
 AND type = 0 " ;
 
-$result = $DB->query($query);
+$result = $DB->doQuery($query);
 
 $user = $DB->result($result,0,'users_id');
 $atual = $DB->result($result,0,'quant');
@@ -45,7 +45,7 @@ $passo = $abertos - ($dif - 1);
 	SET quant=". $passo ."
 	WHERE users_id = ". $_SESSION['glpiID'] ." ";
 	
-	$result_up = $DB->query($query_up);
+	$result_up = $DB->doQuery($query_up);
 	//}
 }
 */
@@ -63,7 +63,7 @@ $passo = $abertos - ($dif - 1);
 		ORDER BY id DESC
 		LIMIT ".$dif." ";
 		
-		$res = $DB->query($queryc);
+		$res = $DB->doQuery($queryc);
 		
 		$conta_ticket1 = array();
 			
@@ -79,7 +79,7 @@ $passo = $abertos - ($dif - 1);
 
 //followup notification
 $query_n = "SELECT refresh_ticket_list AS refresh FROM glpi_configs";
-$result_n = $DB->query($query_n);
+$result_n = $DB->doQuery($query_n);
 $refresh = $DB->result($result_n,0,'refresh') * 5;
 
 //$refresh = 5;
@@ -90,7 +90,7 @@ WHERE date BETWEEN DATE_ADD( NOW() , INTERVAL -".$refresh." MINUTE ) AND NOW()
 AND gtf.tickets_id =  gtu.tickets_id 
 AND gtu.users_id = ". $_SESSION['glpiID'] ." ";
 
-$resultf = $DB->query($queryf);
+$resultf = $DB->doQuery($queryf);
 
 while($row = $DB->fetchAssoc($resultf)) {
 		$conta_follow1[] = $row['id'];	
@@ -105,9 +105,9 @@ WHERE gtf.tickets_id =  gtu.tickets_id
 AND gtu.type = 2
 AND gtu.users_id = ". $_SESSION['glpiID'] ." ";
 
-$resultf = $DB->query($queryn);
+$resultf = $DB->doQuery($queryn);
 
-//$resultan = $DB->query($queryn);
+//$resultan = $DB->doQuery($queryn);
 $abertosn = $DB->result($resultf,0,'total');
 
 //$abertos = $data; 
@@ -117,7 +117,7 @@ $query_un = "
 INSERT IGNORE INTO glpi_plugin_dashboard_notify (users_id, quant, type) 
 VALUES ('". $_SESSION['glpiID'] ."', '" . $initn ."', '1' )  ";
 
-$result_un = $DB->query($query_un);
+$result_un = $DB->doQuery($query_un);
 
 
 $queryn1 = "SELECT users_id, quant, type 
@@ -125,7 +125,7 @@ FROM glpi_plugin_dashboard_notify
 WHERE users_id = ". $_SESSION['glpiID'] ."
 AND type = 1 " ;
 
-$resultn1 = $DB->query($queryn1);
+$resultn1 = $DB->doQuery($queryn1);
 
 $usern = $DB->result($resultn1,0,'users_id');
 $atualn = $DB->result($resultn1,0,'quant');
@@ -149,7 +149,7 @@ $difn = $abertosn - $atualn;
 		ORDER BY id DESC
 		LIMIT ".$difn." ";
 		
-		$resn = $DB->query($queryc);
+		$resn = $DB->doQuery($queryc);
 		
 		$conta_follow1 = array();
 			

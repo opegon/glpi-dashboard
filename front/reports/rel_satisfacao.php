@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -135,7 +133,7 @@ else {
 										<?php
 										//seleciona entidade
 										$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-										$result_e = $DB->query($sql_e);
+										$result_e = $DB->doQuery($sql_e);
 										$sel_ent = $DB->result($result_e,0,'value');
 
 										if($sel_ent == '' || $sel_ent == -1) {
@@ -155,7 +153,7 @@ else {
 										WHERE id IN (".$ents.")
 										ORDER BY `name` ASC ";
 
-										$result_ent = $DB->query($sql_ent);
+										$result_ent = $DB->doQuery($sql_ent);
 
 										$arr_ent = array();
 										$arr_ent[-1] = "-- ". __('Select a entity', 'dashboard') . " --" ;
@@ -268,7 +266,7 @@ else {
 	AND glpi_ticketsatisfactions.satisfaction <> 'NULL'
 	ORDER BY glpi_tickets.id ASC ";
 	
-	$result_cham = $DB->query($sql_cham);	
+	$result_cham = $DB->doQuery($sql_cham);	
 	$consulta = $DB->numrows($result_cham);
 	
 	if($consulta > 0) {
@@ -279,7 +277,7 @@ else {
 	FROM `glpi_entities`
 	WHERE id = ".$id_ent."";
 	
-	$result_nm = $DB->query($sql_nm);
+	$result_nm = $DB->doQuery($sql_nm);
 	$ent_name = $DB->fetchAssoc($result_nm);
 	
 	
@@ -318,7 +316,7 @@ else {
 		AND glpi_tickets.id = ". $row['id'] ."
 		AND glpi_tickets_users.`users_id` = glpi_users.id
 		AND glpi_tickets_users.type = 1 ";
-		$result_user = $DB->query($sql_user);
+		$result_user = $DB->doQuery($sql_user);
 	
 		$row_user = $DB->fetchAssoc($result_user);
 	
@@ -330,7 +328,7 @@ else {
 		AND glpi_tickets_users.`users_id` = glpi_users.id
 		AND glpi_tickets_users.type = 2 ";
 	
-		$result_tec = $DB->query($sql_tec);
+		$result_tec = $DB->doQuery($sql_tec);
 	
 		$row_tec = $DB->fetchAssoc($result_tec);
 	

@@ -12,7 +12,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -38,7 +38,7 @@ AND (glpi_tickets.date ".$datas." OR glpi_tickets.closedate ".$datas." )
 GROUP BY gid
 ORDER BY conta DESC ";
 
-$query_gid = $DB->query($sql_gid);
+$query_gid = $DB->doQuery($sql_gid);
 
 $contador = $DB->numrows($query_gid);
 
@@ -111,7 +111,7 @@ $(function () {
 					AND glpi_tickets.date ".$datas."
 					".$entidade." ";
 					
-					$result = $DB->query($query);
+					$result = $DB->doQuery($query);
 					$grupos = $DB->fetchAssoc($result);
 					
 					echo "
@@ -147,7 +147,7 @@ echo "
 					AND glpi_tickets.date ".$datas."
 					".$entidade."	 ";
 					
-					$result = $DB->query($query);
+					$result = $DB->doQuery($query);
 					$grupos = $DB->fetchAssoc($result);
 					
 					echo "

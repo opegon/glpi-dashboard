@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -85,7 +83,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -113,7 +111,7 @@ AND glpi_users.is_active = 1
 ".$entidade_u."
 ORDER BY name ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $tec = $DB->fetchAssoc($result_tec);
 
 ?>
@@ -171,7 +169,7 @@ a:hover { color: #000099; }
 		<?php
 
 		// lista de técnicos
-		$res_tec = $DB->query($sql_tec);
+		$res_tec = $DB->doQuery($sql_tec);
 		$arr_tec = array();
 		$arr_tec[0] = "-- ". __('Select a requester','dashboard') . " --" ;
 
@@ -300,7 +298,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 
-	$result_cham = $DB->query($sql_cham);
+	$result_cham = $DB->doQuery($sql_cham);
 
 
 	$consulta1 =
@@ -318,7 +316,7 @@ if($con == "1") {
 	GROUP BY id
 	ORDER BY id DESC ";
 
-	$result_cons1 = $DB->query($consulta1);
+	$result_cons1 = $DB->doQuery($consulta1);
 
 	$conta_cons = $DB->numrows($result_cons1);
 	$consulta = $conta_cons;
@@ -337,7 +335,7 @@ if($con == "1") {
 	AND glpi_tickets.id = glpi_ticketcosts.`tickets_id`
 	".$entidade." " ;
 
-	$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+	$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 	$data_ab = $DB->fetchAssoc($result_ab);
 
 	$abertos = $data_ab['total'];
@@ -374,7 +372,7 @@ if($con == "1") {
 	FROM `glpi_users`
 	WHERE `id` = ".$id_tec." ";
 
-	$result_nome = $DB->query($sql_nome) ;
+	$result_nome = $DB->doQuery($sql_nome) ;
 
 	$DB->dataSeek($result_cham, 0);
 	while($row = $DB->fetchAssoc($result_nome)) {
@@ -410,7 +408,7 @@ if($con == "1") {
 	AND gtc.`tickets_id`  = ".$row['id']."
 	GROUP BY gtc.`tickets_id` ";
 
-	$result_cost = $DB->query($query_cost);
+	$result_cost = $DB->doQuery($query_cost);
 	$cost = $DB->result($result_cost,0,'costs');
 
 	$total_cost += $cost;*/
@@ -480,7 +478,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 	AND gtc.`tickets_id`  = ".$row['id']."
 	GROUP BY gtc.`tickets_id` ";
 
-	$result_cost = $DB->query($query_cost);
+	$result_cost = $DB->doQuery($query_cost);
 	$cost = $DB->result($result_cost,0,'costs');*/
 
 	//tecnico
@@ -491,7 +489,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 	AND glpi_tickets_users.`users_id` = glpi_users.id
 	AND glpi_tickets_users.type = 2 ";
 
-	$result_tec = $DB->query($sql_tec);
+	$result_tec = $DB->doQuery($sql_tec);
 	$row_tec = $DB->fetchAssoc($result_tec);
 	
 	$comp_cost = computeCost($row['id']);

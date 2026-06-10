@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB, $style;
@@ -31,7 +29,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -111,7 +109,7 @@ AND `glpi_users`.`is_active` = '1'
 ".$entidade_u."
 ORDER BY name ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $tec = $DB->fetchAssoc($result_tec);
 ?>
 
@@ -161,7 +159,7 @@ $tec = $DB->fetchAssoc($result_tec);
 				<?php
 
 				// lista de técnicos
-				$res_tec = $DB->query($sql_tec);
+				$res_tec = $DB->doQuery($sql_tec);
 				$arr_tec = array();
 				$arr_tec[0] = "-- ". __('Select a requester', 'dashboard') . " --" ;
 
@@ -288,7 +286,7 @@ AND glpi_tickets.status IN ".$status."
 GROUP BY id
 ORDER BY id DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 
 $consulta1 =
@@ -305,7 +303,7 @@ AND glpi_tickets.status IN ".$status."
 GROUP BY id
 ORDER BY id DESC ";
 
-$result_cons1 = $DB->query($consulta1);
+$result_cons1 = $DB->doQuery($consulta1);
 $conta_cons = $DB->numrows($result_cons1);
 
 $consulta = $conta_cons;
@@ -324,7 +322,7 @@ AND glpi_tickets.status IN ".$status_open."
 AND glpi_tickets.is_deleted = 0
 ".$entidade." " ;
 
-$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 $data_ab = $DB->fetchAssoc($result_ab);
 
 $abertos = $data_ab['total'];
@@ -363,7 +361,7 @@ WHERE glpi_users.id = ".$id_tec."
 AND glpi_users.id = glpi_profiles_users.users_id 
 ".$entidade_u." ";
 
-$result_nome = $DB->query($sql_nome) ;
+$result_nome = $DB->doQuery($sql_nome) ;
 
 while($row = $DB->fetchAssoc($result_nome)){
 
@@ -385,7 +383,7 @@ $user = $row['firstname'] ." ". $row['realname'];
 	AND glpi_tickets_users.type = 1
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-	$result_stat = $DB->query($query_stat);
+	$result_stat = $DB->doQuery($query_stat);
 	
 	
 	$query_stat_c = "
@@ -399,7 +397,7 @@ $user = $row['firstname'] ." ". $row['realname'];
 	".$entidade_age."
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-   $result_stat_c = $DB->query($query_stat_c);
+   $result_stat_c = $DB->doQuery($query_stat_c);
    $close = $DB->result($result_stat_c,0,'close');
    
    
@@ -413,7 +411,7 @@ $user = $row['firstname'] ." ". $row['realname'];
 	".$entidade_age."
 	AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-   $result_stat_s = $DB->query($query_stat_s);
+   $result_stat_s = $DB->doQuery($query_stat_s);
    $solve = $DB->result($result_stat_s,0,'solve') + 0; 	
 
         $new = $DB->result($result_stat,0,'new') + 0;

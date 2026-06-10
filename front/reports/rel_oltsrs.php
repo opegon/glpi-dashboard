@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -22,7 +20,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -221,7 +219,7 @@ AND glpi_tickets.date ".$datas2."
 GROUP BY ola_name DESC
 ORDER BY total DESC ";
 
-$result_sla = $DB->query($sql_sla);			
+$result_sla = $DB->doQuery($sql_sla);			
 $conta_cons = $DB->numrows($result_sla);	
 
 
@@ -253,7 +251,7 @@ echo "
 				".$slaid.$row['ola_id']."
 				".$entidade." ";
 				
-				$result_cham = $DB->query($sql_cham);
+				$result_cham = $DB->doQuery($sql_cham);
 				$data_cham = $DB->fetchAssoc($result_cham);
 				$chamados = $data_cham['total'];			
 				
@@ -267,7 +265,7 @@ echo "
 				".$slaid.$row['ola_id']."
 				".$entidade." ";
 				
-				$result_abe = $DB->query($sql_abe);	
+				$result_abe = $DB->doQuery($sql_abe);	
 				$data_abe = $DB->fetchAssoc($result_abe);
 				$abertos = $data_abe['total'];	
 				
@@ -281,7 +279,7 @@ echo "
 				".$slaid.$row['ola_id']."
 				".$entidade." ";
 				
-				$result_sol = $DB->query($sql_sol);	
+				$result_sol = $DB->doQuery($sql_sol);	
 				$data_sol = $DB->fetchAssoc($result_sol);
 				$solucionados = $data_sol['total'];
 				
@@ -295,7 +293,7 @@ echo "
 				".$slaid.$row['ola_id']." 
 				".$entidade." ";
 				
-				$result_fech = $DB->query($sql_fech);	
+				$result_fech = $DB->doQuery($sql_fech);	
 				$data_fech = $DB->fetchAssoc($result_fech);
 				$fechados = $data_fech['total'];		
 								
@@ -308,7 +306,7 @@ echo "
 				".$slaid.$row['ola_id']."
 				".$entidade."";
 			
-				$result_stat = $DB->query($query_stat);			
+				$result_stat = $DB->doQuery($query_stat);			
 				$solve_sla = $DB->result($result_stat,0,'solve_sla');
 														
 				//barra de porcentagem

@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -129,7 +127,7 @@ else {
 		WHERE id = ".$id_ent."
 		ORDER BY `cname` ASC ";
 
-		$result_entname = $DB->query($sql_entname);
+		$result_entname = $DB->doQuery($sql_entname);
 		$entname = $DB->result($result_entname,0,'cname');
 
 		
@@ -142,7 +140,7 @@ else {
 		".$entidade."
 		ORDER BY id DESC ";
 		
-		$result_cham = $DB->query($sql_cham);
+		$result_cham = $DB->doQuery($sql_cham);
 		$chamados = $DB->fetchAssoc($result_cham) ;
 		
 				
@@ -154,7 +152,7 @@ else {
 		AND glpi_tickets.is_deleted = 0
 		".$entidade." ";
 		
-		$result_cham2 = $DB->query($sql_cham2);		
+		$result_cham2 = $DB->doQuery($sql_cham2);		
 		$conta_cham = $DB->fetchAssoc($result_cham2);
 		
 		$total_cham = $conta_cham['total'];	
@@ -177,7 +175,7 @@ else {
 			ORDER BY conta DESC
 			LIMIT 5";
 			
-			$result_tec = $DB->query($sql_tec);	
+			$result_tec = $DB->doQuery($sql_tec);	
 			
 			//requester
 			$sql_req = "SELECT count(glpi_tickets.id) AS conta, glpi_users.firstname AS name, glpi_users.realname AS sname
@@ -191,7 +189,7 @@ else {
 			ORDER BY conta DESC
 			LIMIT 5";
 			
-			$result_req = $DB->query($sql_req);		
+			$result_req = $DB->doQuery($sql_req);		
 											
 			//avg time
 			$sql_time =
@@ -201,7 +199,7 @@ else {
 			AND glpi_tickets.is_deleted = 0			
 			".$entidade." ";
 			
-			$result_time = $DB->query($sql_time);		
+			$result_time = $DB->doQuery($sql_time);		
 			$time_cham = $DB->fetchAssoc($result_time);
 			
 			$avgtime = $time_cham['avgtime'];
@@ -221,7 +219,7 @@ else {
 			AND glpi_tickets.date ".$sel_date."			
 			".$entidade."";
 		
-			$result_stat = $DB->query($query_stat);
+			$result_stat = $DB->doQuery($query_stat);
 		
                         $new = $DB->result($result_stat,0,'new') + 0;
                         $assig = $DB->result($result_stat,0,'assig') + 0;
@@ -241,7 +239,7 @@ else {
 			AND glpi_tickets.date ".$sel_date."			
 			".$entidade."";
 		
-			$result_type = $DB->query($query_type);
+			$result_type = $DB->doQuery($query_type);
 		
 			$incident = $DB->result($result_type,0,'incident');
 			$request = $DB->result($result_type,0,'request');
@@ -259,7 +257,7 @@ else {
 			ORDER BY conta DESC
 			LIMIT 5 ";			
 			
-			$result_grp = $DB->query($sql_grp);	
+			$result_grp = $DB->doQuery($sql_grp);	
 			
 			//logo						
 			if (file_exists('../../../../pics/logo_big.png')) {

@@ -28,7 +28,7 @@ AND glpi_tickets.date BETWEEN '" . $dataf_s ." 00:00:00' AND '".$datai_s." 23:59
 ". $entidade_age ."
 AND status NOT IN ('5','6') ";
 
-$query_s = $DB->query($sql_s);
+$query_s = $DB->doQuery($sql_s);
 
 $week = $DB->result($query_s,0,'conta');
 
@@ -44,7 +44,7 @@ AND glpi_tickets.date BETWEEN '" . $dataf_q ." 00:00:00' AND '".$datai_q." 23:59
 ". $entidade_age ."
 AND status NOT IN ('5','6') ";
 
-$query_q = $DB->query($sql_q);
+$query_q = $DB->doQuery($sql_q);
 
 $quinz = $DB->result($query_q,0,'conta');
 
@@ -61,7 +61,7 @@ AND glpi_tickets.date BETWEEN '" . $dataf_m ." 00:00:00' AND '".$datai_m." 23:59
 ". $entidade_age ."
 AND status NOT IN ('5','6') ";
 
-$query_m = $DB->query($sql_m);
+$query_m = $DB->doQuery($sql_m);
 
 $month = $DB->result($query_m,0,'conta');
 
@@ -78,7 +78,7 @@ AND glpi_tickets.date BETWEEN '" . $dataf_m1 ." 00:00:00' AND '".$datai_m1." 23:
 ". $entidade_age ."
 AND status NOT IN ('5','6') ";
 
-$query_m1 = $DB->query($sql_m1);
+$query_m1 = $DB->doQuery($sql_m1);
 
 $month1 = $DB->result($query_m1,0,'conta');
 
@@ -97,7 +97,7 @@ AND glpi_tickets.date BETWEEN '" . $dataf_m2 ." 00:00:00' AND '".$datai_m2." 23:
 ". $entidade_age ."
 AND status NOT IN ('5','6') ";
 
-$query_m2 = $DB->query($sql_m2);
+$query_m2 = $DB->doQuery($sql_m2);
 
 $month2 = $DB->result($query_m2,0,'conta');
 

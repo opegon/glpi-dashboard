@@ -41,7 +41,7 @@ else {
 	ORDER BY day  ";
 }
 // all months
-$months = $DB->query($querya) or die('erro');
+$months = $DB->doQuery($querya) or die('erro');
 
 
 $arr_grfa = array();
@@ -77,7 +77,7 @@ while ($row_result = $DB->fetchAssoc($months))
 		ORDER BY day";
 		}
 
-$months2 = $DB->query($querya2) or die('erro a');
+$months2 = $DB->doQuery($querya2) or die('erro a');
 $row_result2 = $DB->fetchAssoc($months2);
 
 	$v_row_result = $row_result['day_l'];
@@ -127,7 +127,7 @@ else {
 	ORDER BY day  ";
 }
 
-$months = $DB->query($querys) or die('erro');
+$months = $DB->doQuery($querys) or die('erro');
 
 $arr_grfs = array();
 
@@ -162,7 +162,7 @@ while ($row_result = $DB->fetchAssoc($months))
 		ORDER BY day";
 		}
 
-$months2 = $DB->query($querys2) or die('erro a');
+$months2 = $DB->doQuery($querys2) or die('erro a');
 $row_result2 = $DB->fetchAssoc($months2);
 
 	$v_row_result = $row_result['day_l'];
@@ -210,7 +210,7 @@ else {
 	ORDER BY day  ";
 }
 
-$months = $DB->query($queryp) or die('erro');
+$months = $DB->doQuery($queryp) or die('erro');
 
 $arr_grfp = array();
 
@@ -243,7 +243,7 @@ while ($row_result = $DB->fetchAssoc($months))
 		ORDER BY day  ";
 		}
 
-$months2 = $DB->query($queryp2) or die('erro a');
+$months2 = $DB->doQuery($queryp2) or die('erro a');
 $row_result2 = $DB->fetchAssoc($months2);
 
 	$v_row_result = $row_result['day_l'];

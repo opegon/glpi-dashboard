@@ -1,6 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
 include "../inc/functions.php";
 global $DB, $CFG_GLPI;
 
@@ -61,7 +60,7 @@ Session::checkRight("profile", READ);
 		<?php echo '<link rel="stylesheet" type="text/css" href="../css/style-'.$_SESSION['style'].'">';  
 		
 		$sql_s = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'status' AND users_id = ".$_SESSION['glpiID']."";
-		$result_s = $DB->query($sql_s);
+		$result_s = $DB->doQuery($sql_s);
 		$res_status = $DB->result($result_s,0,'value');
 		
 		if($res_status != '') {
@@ -76,7 +75,7 @@ Session::checkRight("profile", READ);
 		
 		// entity
 		$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-		$result_e = $DB->query($sql_e);
+		$result_e = $DB->doQuery($sql_e);
 		$sel_ent = $DB->result($result_e,0,'value');
 		
 		if($sel_ent == '' || $sel_ent == -1) {
@@ -107,7 +106,7 @@ Session::checkRight("profile", READ);
 		AND glpi_tickets.entities_id IN (".$ent.")" ;
 		
 		
-		$result = $DB->query($sql);
+		$result = $DB->doQuery($sql);
 		$data = $DB->fetchAssoc($result);
 		
 		$abertos = $data['total']; 
@@ -117,7 +116,7 @@ Session::checkRight("profile", READ);
 		INSERT IGNORE INTO glpi_plugin_dashboard_count (type, id, quant) 
 		VALUES ('1','". $ent ."', '" . $abertos ."')  ";
 		
-		$result_i = $DB->query($query_i);
+		$result_i = $DB->doQuery($query_i);
 		
 		// get quantity
 		$query = "SELECT quant 
@@ -125,7 +124,7 @@ Session::checkRight("profile", READ);
 		WHERE id IN (".$ent.")
 		AND type = 1 ";
 		
-		$result = $DB->query($query);
+		$result = $DB->doQuery($query);
 		$quant = $DB->fetchAssoc($result);
 		
 		$atual = $quant['quant']; 
@@ -136,7 +135,7 @@ Session::checkRight("profile", READ);
 		WHERE id IN (".$ent.") 
 		AND type = 1 ";
 		
-		$result_up = $DB->query($query_up);
+		$result_up = $DB->doQuery($query_up);
 		
 		?> 
 	</head>
@@ -146,7 +145,7 @@ if($abertos > $atual) {
 	
 	//modal alert	
 	$sql_pop = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'popup' AND users_id = ".$_SESSION['glpiID']."";
-	$result_pop = $DB->query($sql_pop);
+	$result_pop = $DB->doQuery($sql_pop);
 	$popup = $DB->result($result_pop,0,'value');		
 	
 	if($popup == 1) {
@@ -194,7 +193,7 @@ WHERE glpi_tickets.date LIKE '".$datahoje."%'
 AND glpi_tickets.is_deleted =0 
 AND glpi_tickets.entities_id IN (".$ent.")" ;
 
-$result = $DB->query($sql);
+$result = $DB->doQuery($sql);
 $hoje = $DB->fetchAssoc($result);
 
 
@@ -208,7 +207,7 @@ WHERE glpi_tickets.date LIKE '".$dataontem."%'
 AND glpi_tickets.is_deleted =0 
 AND glpi_tickets.entities_id IN (".$ent.")" ;
 
-$result = $DB->query($sql);
+$result = $DB->doQuery($sql);
 $ontem = $DB->fetchAssoc($result);
 
 
@@ -223,7 +222,7 @@ SELECT name, completename AS cname
 FROM glpi_entities
 WHERE glpi_entities.id IN (".$ent.")" ;
 
-$result_n = $DB->query($query_name);
+$result_n = $DB->doQuery($query_name);
 $ent_name = $DB->result($result_n, 0, 'cname');
 
 ?>
@@ -284,7 +283,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 				AND glpi_tickets.entities_id IN (".$ent.")
 				".$order."";
 				
-				$result_cham = $DB->query($sql_cham);
+				$result_cham = $DB->doQuery($sql_cham);
 				
 				//check time_to_resolve	
 				$sql_due = "SELECT COUNT(glpi_tickets.id) AS count_due
@@ -294,27 +293,27 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 				AND glpi_tickets.time_to_resolve IS NOT NULL
 				AND glpi_tickets.entities_id IN (".$ent.")" ;
 						
-				$result_due = $DB->query($sql_due);				
+				$result_due = $DB->doQuery($sql_due);				
 				$count_due = $DB->result($result_due,0,'count_due');
 					
 				//Show due date or location or entity	
 				$query_due = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'duedate' AND users_id = ".$_SESSION['glpiID']." ";																
-				$result_due = $DB->query($query_due);
+				$result_due = $DB->doQuery($query_due);
 				
 				$show_due = $DB->result($result_due,0,'value');	
 				
 				$query_loc = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'location' AND users_id = ".$_SESSION['glpiID']." ";																
-				$result_loc = $DB->query($query_loc);
+				$result_loc = $DB->doQuery($query_loc);
 				
 				$show_loc = $DB->result($result_loc,0,'value');
 				
 				$query_ent = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity_cham' AND users_id = ".$_SESSION['glpiID']." ";																
-				$result_ent = $DB->query($query_ent);
+				$result_ent = $DB->doQuery($query_ent);
 				
 				$show_ent = $DB->result($result_ent,0,'value');
 				
 				$query_tit = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'title' AND users_id = ".$_SESSION['glpiID']." ";																
-				$result_tit = $DB->query($query_tit);
+				$result_tit = $DB->doQuery($query_tit);
 				
 				$show_tit = $DB->result($result_tit,0,'value');
 				
@@ -376,7 +375,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 					AND glpi_tickets.entities_id IN (".$ent.")
 					AND glpi_tickets_users.type = 2 ";
 					    
-					$result_tec = $DB->query($sql_tec);	
+					$result_tec = $DB->doQuery($sql_tec);	
 					$row_tec = $DB->fetchAssoc($result_tec);
 					
 					//get requester
@@ -388,7 +387,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 					AND glpi_tickets_users.type = 1
 					AND glpi_tickets.entities_id IN (".$ent.")" ;
 					    
-					$result_req = $DB->query($sql_req);	
+					$result_req = $DB->doQuery($sql_req);	
 					$row_req = $DB->fetchAssoc($result_req);
 					
 					//get priority
@@ -396,7 +395,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 							FROM glpi_configs
 							WHERE name LIKE 'priority_".$row['priority']."' ";
 					
-					$result_prio = $DB->query($sql_prio);	
+					$result_prio = $DB->doQuery($sql_prio);	
 					$row_prio = $DB->fetchAssoc($result_prio);	
 					
 					$priority = substr($row_prio['name'],9,10);
@@ -424,7 +423,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 					FROM glpi_locations
 					WHERE glpi_locations.id = ". $row['lid'] ." ";
 					    
-					$result_loc = $DB->query($sql_loc);	
+					$result_loc = $DB->doQuery($sql_loc);	
 					$row_loc = $DB->fetchAssoc($result_loc);	
 					
 					//get entity				
@@ -432,7 +431,7 @@ $ent_name = $DB->result($result_n, 0, 'cname');
 					FROM glpi_entities
 					WHERE glpi_entities.id = ". $row['entity'] ." ";
 					    
-					$result_ent = $DB->query($sql_ent);	
+					$result_ent = $DB->doQuery($sql_ent);	
 					$row_ent = $DB->fetchAssoc($result_ent);					
 			
 					echo "

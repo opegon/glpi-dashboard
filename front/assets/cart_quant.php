@@ -8,7 +8,7 @@ AND glpi_cartridgeitems.id = glpi_cartridges.cartridgeitems_id
 GROUP BY glpi_cartridges.cartridgeitems_id
 ORDER BY `conta` DESC ";
 
-$result_os = $DB->query($query_os) or die('erro');
+$result_os = $DB->doQuery($query_os) or die('erro');
 
 $arr_grf_os = array();
 
@@ -54,7 +54,7 @@ while ($row_result = $DB->fetchAssoc($result_os))
 	ORDER BY `conta` DESC ";
 	
 			
-	$result = $DB->query($query) or die('erro');
+	$result = $DB->doQuery($query) or die('erro');
 	
 	while ($row = $DB->fetchAssoc($result))
 	{

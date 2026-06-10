@@ -15,7 +15,7 @@ WHERE solvedate IS NOT NULL
 AND is_deleted = 0
 GROUP BY days ";
 		
-$resultdays = $DB->query($querydays) or die('erro');
+$resultdays = $DB->doQuery($querydays) or die('erro');
 
 $arr_keys = array();
 $arr_days = array();
@@ -43,7 +43,7 @@ AND glpi_tickets.date ".$datas."
 ".$entidade."
 GROUP BY days ";
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 
 while ($row_result = $DB->fetchAssoc($result2)){ 	
 	$v_row_result = $row_result['days'];

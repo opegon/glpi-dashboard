@@ -9,7 +9,7 @@ AND glpi_manufacturers.id = glpi_computers.manufacturers_id
 GROUP BY glpi_manufacturers.name
 ORDER BY count( glpi_computers.id ) DESC ";
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 	
 echo ' 
 <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover dataTable" id="manufac">

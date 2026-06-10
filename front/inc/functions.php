@@ -161,7 +161,7 @@ function margins() {
 
 	global $DB;
 	$query_lay = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'layout' AND users_id = ".$_SESSION['glpiID']." ";																
-						$result_lay = $DB->query($query_lay);					
+						$result_lay = $DB->doQuery($query_lay);					
 						$layout = $DB->result($result_lay,0,'value');
 						
 	//redirect to index
@@ -203,7 +203,7 @@ function getEntityName($id) {
 		FROM `glpi_entities`
 		WHERE id = ".$id." ";
 		
-		$result_ent = $DB->query($sql_ent);
+		$result_ent = $DB->doQuery($sql_ent);
 		$name = $DB->result($result_ent,0,'name');
 		return $name;
 	}
@@ -225,7 +225,7 @@ function getEntityLevel($id) {
 		FROM `glpi_entities`
 		WHERE id = ".$id." ";
 		
-		$result_ent = $DB->query($sql_ent);
+		$result_ent = $DB->doQuery($sql_ent);
 		$level = $DB->result($result_ent,0,'level');
 		return $level;
 	}
@@ -257,7 +257,7 @@ if ($node == -1) {
             $query2 = "SELECT count(*)
                        FROM `glpi_entities`
                        WHERE `entities_id` = '$ID'";
-            $result2 = $DB->query($query2);
+            $result2 = $DB->doQuery($query2);
             if ($DB->result($result2, 0, 0) > 0) {
                //apend a i tag (one of shortest tags) to have the is_recursive link
                //$path['text'].= '<i/>';
@@ -278,7 +278,7 @@ if ($node == -1) {
                   GROUP BY ent.`id`, ent.`name`, ent.`sons_cache`
                   ORDER BY `name`";
 
-      if ($result = $DB->query($query)) {
+      if ($result = $DB->doQuery($query)) {
       	
          while ($row = $DB->fetchAssoc($result)) {
             $path = [
@@ -354,7 +354,7 @@ function super_unique($array)
                 	OR `glpi_ticketcosts`.`cost_fixed` > '0'
                 	OR `glpi_ticketcosts`.`cost_material` > '0')";
                 
-      $result = $DB->query($query);
+      $result = $DB->doQuery($query);
 
       $i = 0;
       if ($DB->numrows($result)) {

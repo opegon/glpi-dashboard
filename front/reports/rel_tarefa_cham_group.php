@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -30,7 +28,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -224,7 +222,7 @@ AND glpi_tickettasks.date ". $datas2 ."
 ".$entidade."
 ORDER BY id DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 
 $consulta1 =
@@ -237,7 +235,7 @@ AND glpi_tickettasks.date ". $datas2 ."
 ".$entidade."
 ORDER BY id DESC ";
 
-$result_cons1 = $DB->query($consulta1);
+$result_cons1 = $DB->doQuery($consulta1);
 $conta_cons = $DB->numrows($result_cons1);
 $consulta = $conta_cons;
 
@@ -295,7 +293,7 @@ AND glpi_tickets.is_deleted =0
 AND glpi_tickets.id = ".$row['id']."
 ORDER BY id DESC ";
 
-$res_data = $DB->query($sql_data);
+$res_data = $DB->doQuery($sql_data);
 
 
 	while($row = $DB->fetchAssoc($res_data)){
@@ -307,7 +305,7 @@ $res_data = $DB->query($sql_data);
 		WHERE glpi_tickettasks.users_id = glpi_users.id
 		AND glpi_users.id = ".$row['uid']." ";
 		
-		$result_nome = $DB->query($sql_nome) ;
+		$result_nome = $DB->doQuery($sql_nome) ;
 		$row_nome = $DB->fetchAssoc($result_nome);
 		
 		//Requester
@@ -317,7 +315,7 @@ $res_data = $DB->query($sql_data);
 						AND gtu.users_id = gu.id
 						AND gtu.type = 1 ";
 		
-		$result_req = $DB->query($sql_req) ;
+		$result_req = $DB->doQuery($sql_req) ;
 		$req = $DB->fetchAssoc($result_req);
 				
 	echo"

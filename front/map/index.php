@@ -1,8 +1,6 @@
 <?php
 
 define('GLPI_ROOT', '../../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;  
 
@@ -78,7 +76,7 @@ Session::checkRight("profile", READ);
 
 // check if any entity has address
 $query1 = "SELECT entities_id FROM glpi_plugin_dashboard_map";
-$result1 = $DB->query($query1);
+$result1 = $DB->doQuery($query1);
 $teste = $DB->fetchAssoc($result1);
 
 $conta_teste = count($teste);
@@ -160,7 +158,7 @@ else {
 // entity
 /*if(isset($_SESSION['glpiID'])) {
 	$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-	$result_e = $DB->query($sql_e);
+	$result_e = $DB->doQuery($sql_e);
 	$sel_ent = $DB->result($result_e,0,'value');
 
 	$entidade = "AND gt.entities_id IN (".$sel_ent.")";
@@ -172,7 +170,7 @@ else {
 if(isset($_SESSION['glpiID'])) {
 	
 	$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-	$result_e = $DB->query($sql_e);
+	$result_e = $DB->doQuery($sql_e);
 	$sel_ent = $DB->result($result_e,0,'value');
 	
 	if($sel_ent == '' || $sel_ent == -1) {
@@ -213,7 +211,7 @@ $query_loc = "
 	GROUP BY gpdm.id
 	ORDER BY gpdm.entities_id ";
 
-$result_loc = $DB->query($query_loc) or die ("erro");
+$result_loc = $DB->doQuery($query_loc) or die ("erro");
 
 while ($row = $DB->fetchAssoc($result_loc))
 {

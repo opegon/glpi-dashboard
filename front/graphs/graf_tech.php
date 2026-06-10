@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 Session::checkLoginUser();
 
@@ -79,7 +77,7 @@ $datahoje = date("Y-m-d");
 
 #entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -110,7 +108,7 @@ AND glpi_users.id = ".$_SESSION['glpiID']."
 ".$entidade."
 ORDER BY `glpi_users`.`firstname` ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $tec = $DB->fetchAssoc($result_tec);
 
 
@@ -165,7 +163,7 @@ while ($row_result = $DB->fetchAssoc($result_tec))
 <?php
 
 // lista de técnicos
-$res_tec = $DB->query($sql_tec);
+$res_tec = $DB->doQuery($sql_tec);
 $arr_tec = array();
 $arr_tec[0] = "-- ". __('Select a technician','dashboard') . " --" ;
 
@@ -276,7 +274,7 @@ AND glpi_users.id = ".$id_tec."
 AND glpi_tickets_users.type = 2
 ORDER BY `glpi_users`.`firstname` ASC ";
 
-$result_nm = $DB->query($sql_nm);
+$result_nm = $DB->doQuery($sql_nm);
 $tec_name = $DB->fetchAssoc($result_nm);
 
 
@@ -298,7 +296,7 @@ AND glpi_tickets_users.type = 2
 ".$entidade_age."
 AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-$result_total = $DB->query($query_total);
+$result_total = $DB->doQuery($query_total);
 $total_cham = $DB->fetchAssoc($result_total);
 
 //count by status
@@ -318,7 +316,7 @@ AND glpi_tickets_users.type = 2
 ".$entidade_age."
 AND glpi_tickets_users.tickets_id = glpi_tickets.id ";
 
-$result_stat = $DB->query($query_stat);
+$result_stat = $DB->doQuery($query_stat);
 
 $new = $DB->result($result_stat,0,'new') + 0;
 $assig = $DB->result($result_stat,0,'assig') + 0;

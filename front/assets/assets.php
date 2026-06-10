@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 Session::checkLoginUser();
@@ -9,7 +7,7 @@ Session::checkRight("profile", READ);
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 $asset = '';
@@ -72,7 +70,7 @@ function conta($asset, $sel_ent) {
 	AND is_template = 0 
 	".$ent_global." ";
 	
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$total = $DB->result($result,0,'id');
 	
 	if($total != "") {
@@ -104,7 +102,7 @@ function conta1($asset,$sel_ent) {
 	FROM glpi_".$asset." 
 	".$ent_global." ";
 	
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$total = $DB->result($result,0,'id');
 	
 	if($total != "") {
@@ -139,7 +137,7 @@ foreach($arr_assets as $asset) {
 	AND is_template = 0 
 	".$ent_global." ";
 	
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$total = $DB->result($result,0,'id');
 	
 	$global+=$total;

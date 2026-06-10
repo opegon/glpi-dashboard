@@ -11,7 +11,7 @@ $datas = "BETWEEN '".$data_ini." 00:00:00' AND '".$data_fin." 23:59:59'";
 
 #entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -47,7 +47,7 @@ AND glpi_tickets.date ".$datas."
 GROUP BY ".$slaid."
 ORDER BY conta DESC ";
 
-$result3 = $DB->query($query3) or die('erro');
+$result3 = $DB->doQuery($query3) or die('erro');
 
 $arr_grf3 = array();
 while ($row_result = $DB->fetchAssoc($result3))		

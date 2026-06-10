@@ -18,7 +18,7 @@ for($i=0; $i < $conta_y; $i++) {
 	GROUP BY month
 	ORDER BY month";
 	
-	$resultm = $DB->query($query_m);
+	$resultm = $DB->doQuery($query_m);
 	
 	echo '
 	"'.$arr_years[$i].'": {label: "'.$arr_years[$i].'", ';

@@ -12,7 +12,7 @@ GROUP BY data
 ORDER BY data DESC
 ";
 
-$query_tec = $DB->query($sql_tec);
+$query_tec = $DB->doQuery($sql_tec);
 
 echo "<script type='text/javascript'>
 

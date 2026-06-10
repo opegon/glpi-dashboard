@@ -1,7 +1,5 @@
 <?php
 define('GLPI_ROOT', '../../..');
-include (GLPI_ROOT . "/inc/includes.php");
-include (GLPI_ROOT . "/inc/config.php");
 
 global $DB;
 
@@ -10,7 +8,7 @@ Session::checkRight("profile", READ);
 
 # entity in index
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -20,14 +18,14 @@ if($sel_ent == '' || $sel_ent == -1) {
 
 else {
 	$query = "SELECT name FROM glpi_entities WHERE id = ".$sel_ent."";
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$ent_name1 = $DB->result($result,0,'name');
 	$ent_name = __('Tickets Statistics','dashboard')." :  ". $ent_name1 ;
 	}
 
 # years in index
 $sql_y = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'num_years' AND users_id = ".$_SESSION['glpiID']."";
-$result_y = $DB->query($sql_y);
+$result_y = $DB->doQuery($sql_y);
 $num_years = $DB->result($result_y,0,'value');
 
 if($num_years == '') {
@@ -36,7 +34,7 @@ if($num_years == '') {
 
 # color theme
 $sql_theme = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'theme' AND users_id = ".$_SESSION['glpiID']."";
-$result_theme = $DB->query($sql_theme);
+$result_theme = $DB->doQuery($sql_theme);
 $theme = $DB->result($result_theme,0,'value');
 
 if($theme == '') {
@@ -662,7 +660,7 @@ AND glpi_users.is_deleted = 0
 AND glpi_users.is_active = 1
 ORDER BY `glpi_users`.`firstname` ASC ";
 
-$result_tec = $DB->query($sql_tec);
+$result_tec = $DB->doQuery($sql_tec);
 $tec = $DB->fetchAssoc($result_tec);
 
 ?>
@@ -714,7 +712,7 @@ $tec = $DB->fetchAssoc($result_tec);
 			<?php
 			
 			// lista de técnicos
-			$res_tec = $DB->query($sql_tec);
+			$res_tec = $DB->doQuery($sql_tec);
 			$arr_tec = array();
 			$arr_tec[0] = "-- ". __('Select a requester', 'dashboard') . " --" ;
 			
@@ -840,7 +838,7 @@ AND glpi_tickets.status IN ".$status."
 GROUP BY id
 ORDER BY id DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 
 $consulta1 =
@@ -857,7 +855,7 @@ GROUP BY id
 ORDER BY id DESC
 ";
 
-$result_cons1 = $DB->query($consulta1);
+$result_cons1 = $DB->doQuery($consulta1);
 $conta_cons = $DB->numrows($result_cons1);
 
 $consulta = $conta_cons;
@@ -886,7 +884,7 @@ AND glpi_tickets_users.users_id = ".$id_tec."
 AND glpi_tickets.status IN ".$status_open."
 AND glpi_tickets.is_deleted = 0" ;
 
-$result_ab = $DB->query($sql_ab) or die ("erro_ab");
+$result_ab = $DB->doQuery($sql_ab) or die ("erro_ab");
 $data_ab = $DB->fetchAssoc($result_ab);
 
 $abertos = $data_ab['total'];
@@ -923,7 +921,7 @@ FROM `glpi_users`
 WHERE `id` = ".$id_tec."
 ";
 
-$result_nome = $DB->query($sql_nome) ;
+$result_nome = $DB->doQuery($sql_nome) ;
 
 while($row = $DB->fetchAssoc($result_nome)){
 

@@ -6,7 +6,7 @@ SELECT * FROM `glpi_consumableitems`
 AND is_deleted = 0
 ORDER BY name ASC ";
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 	
 echo ' 
 <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover dataTable" id="consumables">
@@ -25,7 +25,7 @@ while ($row = $DB->fetchAssoc($result2))	{
 	FROM glpi_consumables 
 	WHERE consumableitems_id = ".$row['id']." ";
 	
-	$result = $DB->query($query);
+	$result = $DB->doQuery($query);
 	$quant = $DB->fetchAssoc($result);
 
 

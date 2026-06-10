@@ -11,7 +11,7 @@ GROUP BY name
 ORDER BY `conta` DESC ";
 
 		
-$result2 = $DB->query($query2) or die('erro');
+$result2 = $DB->doQuery($query2) or die('erro');
 $conta = $DB->numrows($result2);
 
 if($conta != 0) {

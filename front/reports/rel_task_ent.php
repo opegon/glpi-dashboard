@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB;
@@ -142,7 +140,7 @@ a:hover {
 				
 				//seleciona entidade
 				$sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-				$result_e = $DB->query($sql_e);
+				$result_e = $DB->doQuery($sql_e);
 				$sel_ent = $DB->result($result_e,0,'value');
 			
 				if($sel_ent == '' || $sel_ent == -1) {
@@ -160,7 +158,7 @@ a:hover {
 				WHERE id IN (".$ents.")
 				ORDER BY `name` ASC ";
 			
-				$result_ent = $DB->query($sql_ent);
+				$result_ent = $DB->doQuery($sql_ent);
 			
 				$arr_ent = array();
 				$arr_ent[0] = "-- ". __('Select a entity', 'dashboard') . " --" ;
@@ -250,7 +248,7 @@ AND glpi_tickets.is_deleted = 0
 AND glpi_tickettasks.date ". $datas2 ."
 ORDER BY id DESC, begin DESC ";
 
-$result_cham = $DB->query($sql_cham);
+$result_cham = $DB->doQuery($sql_cham);
 
 
 $consulta1 =
@@ -263,7 +261,7 @@ AND glpi_tickets.is_deleted = 0
 AND glpi_tickettasks.date ". $datas2 ."
 ORDER BY id DESC, begin DESC ";
 
-$result_cons1 = $DB->query($consulta1);
+$result_cons1 = $DB->doQuery($consulta1);
 $conta_cons = $DB->numrows($result_cons1);
 $consulta = $conta_cons;
 
@@ -276,7 +274,7 @@ SELECT name, completename
 FROM `glpi_entities`
 WHERE `id` = ".$id_ent." ";
 
-$result_nome = $DB->query($sql_nome) ;
+$result_nome = $DB->doQuery($sql_nome) ;
 $tech = $DB->result($result_nome,0,'name');
 
 //total time of tasks
@@ -326,7 +324,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 	WHERE glpi_tickettasks.users_id = glpi_users.id
 	AND glpi_users.id = ".$row['uid']." ";
 	
-	$result_nome = $DB->query($sql_nome) ;
+	$result_nome = $DB->doQuery($sql_nome) ;
 	$row_nome = $DB->fetchAssoc($result_nome);
 	
 	//Requester
@@ -336,7 +334,7 @@ while($row = $DB->fetchAssoc($result_cham)){
 					AND gtu.users_id = gu.id
 					AND gtu.type = 1 ";
 	
-	$result_req = $DB->query($sql_req) ;
+	$result_req = $DB->doQuery($sql_req) ;
 	$req = $DB->fetchAssoc($result_req);
 	
 	echo "

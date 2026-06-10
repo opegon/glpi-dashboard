@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 include "../inc/functions.php";
 
 global $DB, $row_count, $type;
@@ -22,7 +20,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 if($sel_ent == '' || $sel_ent == -1) {
@@ -295,7 +293,7 @@ if($id_fab == '' && $id_mod == '') {
 			AND gt.date ".$datas2."
 			ORDER BY gi.name ";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -310,7 +308,7 @@ if($id_fab == '' && $id_mod == '') {
 			".$entidade."
 			ORDER BY name ";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -335,7 +333,7 @@ if($id_fab != '' && $id_mod == '') {
 			AND gt.date ".$datas2."
 			ORDER BY gi.name";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -351,7 +349,7 @@ if($id_fab != '' && $id_mod == '') {
 			".$entidade."
 			ORDER BY name ";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -376,7 +374,7 @@ if($id_fab != '' && $id_mod != '') {
 			AND gt.date ".$datas2."
 			ORDER BY gi.name";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -390,7 +388,7 @@ if($id_fab != '' && $id_mod != '') {
 			".$entidade."
 			ORDER BY name ";
 
-			$result_cham = $DB->query($sql_cham);
+			$result_cham = $DB->doQuery($sql_cham);
 
 			$conta_cons = $DB->numrows($result_cham);
 			$consulta = $conta_cons;
@@ -448,7 +446,7 @@ else	{
 			 		".$entidade."";
 }
 
-	$result_item = $DB->query($sql_item);
+	$result_item = $DB->doQuery($sql_item);
 	$row_item = $DB->fetchAssoc($result_item);
 
 	//contar chamados
@@ -460,7 +458,7 @@ else	{
 					AND glpi_tickets.id = glpi_items_tickets.tickets_id
 					AND date ".$datas2." ";
 
-	$result_count = $DB->query($sql_count);
+	$result_count = $DB->doQuery($sql_count);
 	$row_count = $DB->fetchAssoc($result_count);
 
 
@@ -471,7 +469,7 @@ else	{
 				 		FROM glpi_manufacturers
 				 		".$id_fabw." ";
 
-		$result_fab = $DB->query($sql_fab);
+		$result_fab = $DB->doQuery($sql_fab);
 		$row_fab = $DB->fetchAssoc($result_fab);
 	}
 
@@ -486,7 +484,7 @@ else	{
 							AND gt.".$type."models_id = gtm.id
 							AND gt.id = ".$row['id']." ";
 
-			$result_mod = $DB->query($sql_mod);
+			$result_mod = $DB->doQuery($sql_mod);
 			$row_mod = $DB->fetchAssoc($result_mod);
 		}
 
@@ -495,7 +493,7 @@ else	{
 							FROM `glpi_softwareversions`
 							WHERE `softwares_id` = ".$row['id']."";
 
-			$result_mod = $DB->query($sql_mod);
+			$result_mod = $DB->doQuery($sql_mod);
 			$row_mod = $DB->fetchAssoc($result_mod);
 			  }
 	}
@@ -510,7 +508,7 @@ else	{
 							AND gt.id = ".$row['id']."
 							AND gt.is_deleted = 0 ";
 
-			$result_mod = $DB->query($sql_mod);
+			$result_mod = $DB->doQuery($sql_mod);
 			$row_mod = $DB->fetchAssoc($result_mod);
 		}
 		else {
@@ -519,7 +517,7 @@ else	{
 			WHERE id = ".$row['id']."
 			ORDER BY name";
 
-			$result_mod = $DB->query($sql_mod);
+			$result_mod = $DB->doQuery($sql_mod);
 			$row_mod = $DB->fetchAssoc($result_mod);
 
 		}

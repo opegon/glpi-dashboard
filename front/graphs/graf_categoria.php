@@ -1,7 +1,5 @@
 <?php
 
-include ("../../../../inc/includes.php");
-include ("../../../../inc/config.php");
 
 Session::checkLoginUser();
 Session::checkRight("profile", READ);
@@ -98,7 +96,7 @@ else {
 
 # entity
 $sql_e = "SELECT value FROM glpi_plugin_dashboard_config WHERE name = 'entity' AND users_id = ".$_SESSION['glpiID']."";
-$result_e = $DB->query($sql_e);
+$result_e = $DB->doQuery($sql_e);
 $sel_ent = $DB->result($result_e,0,'value');
 
 //select entity
@@ -109,7 +107,7 @@ if($sel_ent == '' || $sel_ent == -1) {
 	FROM glpi_users
 	WHERE id = ".$_SESSION['glpiID']." ";
 
-	$res_ent1 = $DB->query($query_ent1);
+	$res_ent1 = $DB->doQuery($query_ent1);
 	$user_ent = $DB->result($res_ent1,0,'entities_id');
 
 	//get all user entities
@@ -155,7 +153,7 @@ FROM `glpi_itilcategories`
 ". $entidade_cw ."
 ORDER BY `name` ASC ";
 
-$result_cat = $DB->query($sql_cat);
+$result_cat = $DB->doQuery($sql_cat);
 
 $arr_cat = array();
 $arr_cat[0] = "-- ". __('Select a category', 'dashboard') . " --" ;
@@ -292,7 +290,7 @@ if($con == "1") {
 		FROM glpi_itilcategories
 		WHERE id = ".$id_cat." ";
 		
-		$result_nm = $DB->query($sql_nm);
+		$result_nm = $DB->doQuery($sql_nm);
 		$ent_name = $DB->fetchAssoc($result_nm);
 
 		if($sons_cat == 1) {
@@ -314,7 +312,7 @@ if($con == "1") {
 		AND glpi_tickets.itilcategories_id IN (".$id_cat.")
 		". $entidade ."  ";
 		
-		$result2 = $DB->query($query2) or die('erro1');
+		$result2 = $DB->doQuery($query2) or die('erro1');
 		
 		$total = $DB->fetchAssoc($result2);
 		
