@@ -1,50 +1,55 @@
 <?php
 
+/**
+ * Dashboard plugin for GLPI
+ * Original author: Stevenes Donato (https://github.com/stdonato/glpi-dashboard)
+ * Revived for GLPI 11 compatibility.
+ */
+
+define('PLUGIN_DASHBOARD_VERSION', '2.0.0-dev');
+define('PLUGIN_DASHBOARD_MIN_GLPI', '11.0');
+define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0');
 
 function plugin_init_dashboard() {
+   global $PLUGIN_HOOKS;
 
-   global $PLUGIN_HOOKS, $LANG ;
-	
-	$PLUGIN_HOOKS['csrf_compliant']['dashboard'] = true;
-	
+   $PLUGIN_HOOKS['csrf_compliant']['dashboard'] = true;
+
    Plugin::registerClass('PluginDashboardConfig', [
       'addtabon' => ['Entity']
-   ]);  
-          
-    $PLUGIN_HOOKS["menu_toadd"]['dashboard'] = array('plugins'  => 'PluginDashboardConfig');
-    $PLUGIN_HOOKS['config_page']['dashboard'] = 'front/index.php';
-                
+   ]);
+
+   $PLUGIN_HOOKS['menu_toadd']['dashboard']  = ['plugins' => 'PluginDashboardConfig'];
+   $PLUGIN_HOOKS['config_page']['dashboard'] = 'front/index.php';
 }
 
-
-function plugin_version_dashboard(){
-	global $DB, $LANG;
-
-	return array('name'			=> __('Dashboard','dashboard'),
-					'version' 			=> '1.0.3',
-					'author'			   => '<a href="https://plugins.glpi-project.org/#/plugin/dashboard"> Stevenes Donato </b> </a>',
-					'license'		 	=> 'GPLv2+',
-					'homepage'			=> 'https://plugins.glpi-project.org/#/plugin/dashboard',
-					'minGlpiVersion'	=> '9.4'
-					);
+function plugin_version_dashboard() {
+   return [
+      'name'         => __('Dashboard', 'dashboard'),
+      'version'      => PLUGIN_DASHBOARD_VERSION,
+      'author'       => 'Stevenes Donato (original), GLPI 11 revival',
+      'license'      => 'GPLv2+',
+      'homepage'     => 'https://github.com/stdonato/glpi-dashboard',
+      'requirements' => [
+         'glpi' => [
+            'min' => PLUGIN_DASHBOARD_MIN_GLPI,
+            'max' => PLUGIN_DASHBOARD_MAX_GLPI,
+         ],
+      ],
+   ];
 }
 
-
-function plugin_dashboard_check_prerequisites(){
-     if (GLPI_VERSION >= 9.4){
-         return true;
-     } else {
-         echo "GLPI version NOT compatible. Requires GLPI >= 9.4";
-     }
+function plugin_dashboard_check_prerequisites() {
+   if (version_compare(GLPI_VERSION, PLUGIN_DASHBOARD_MIN_GLPI, '<')) {
+      echo sprintf('This plugin requires GLPI >= %s.', PLUGIN_DASHBOARD_MIN_GLPI);
+      return false;
+   }
+   return true;
 }
 
-
-function plugin_dashboard_check_config($verbose=false){
-	if ($verbose) {
-		echo 'Installed / not configured';
-	}
-	return true;
+function plugin_dashboard_check_config($verbose = false) {
+   if ($verbose) {
+      echo __('Installed / not configured', 'dashboard');
+   }
+   return true;
 }
-
-
-?>
