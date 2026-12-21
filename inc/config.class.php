@@ -1,9 +1,6 @@
 <?php
 
-class PluginDashboardConfig extends CommonDBTM {
-
-
-   static protected $notable = true;
+class PluginDashboardConfig extends CommonGLPI {
 
    /**
     * @see CommonGLPI::getMenuName()

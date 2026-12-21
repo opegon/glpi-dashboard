@@ -1,4 +1,4 @@
-# GLPI Dashboard — revived for GLPI 11
+# GLPI Dashboard — revived for GLPI 11 / 12.0
 
 A maintained fork of [stdonato/glpi-dashboard](https://github.com/stdonato/glpi-dashboard)
 (abandoned in 2022, broken since GLPI 10), brought back to life for **GLPI 11.x**,
@@ -24,8 +24,8 @@ pages, embedded TCPDF 5.0, maps, sidebar layout, notification endpoints) was
 
 ## Requirements
 
-- GLPI **>= 11.0** (tested on 11.0.7)
-- PHP >= 8.2 (GLPI 11 requirement)
+- GLPI **11.0.x or 12.0.x** (tested on 11.0.7; GLPI 12.0 compatibility checked against the 12.0.3 sources)
+- PHP >= 8.2 for GLPI 11, >= 8.3 for GLPI 12
 - Linux server for the "Server Info" widget (`df`, `free`, `uptime`,
   `lsb_release`) — the rest works anywhere
 
@@ -47,6 +47,11 @@ When upgrading, replace the whole directory (delete + copy, or `rsync
   (new GLPI 11 routing), declared `global $DB`/`$CFG_GLPI` in 173 legacy
   scripts (GLPI 11 runs them inside a controller scope), dropped the
   obsolete `inc/includes.php` includes, utf8mb4 schema.
+- **GLPI 12.0 compatibility**: widened the version bound (GLPI treats `max`
+  as exclusive, so `12.0` rejected every 12.0.x), and `PluginDashboardConfig`
+  now extends `CommonGLPI` instead of `CommonDBTM` (GLPI 12 types
+  `CommonDBTM::$notable` as `bool`, so the untyped redeclaration was a PHP
+  fatal error).
 - **Trim-down**: ~350 PHP files → 32, focused on the screens above.
 - **Hardening**: every user input cast/validated (SQL injection and a
   reflected XSS fixed), date ranges strictly validated, removed an orphaned

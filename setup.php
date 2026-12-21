@@ -3,12 +3,12 @@
 /**
  * Dashboard plugin for GLPI
  * Original author: Stevenes Donato (https://github.com/stdonato/glpi-dashboard)
- * Revived for GLPI 11 compatibility.
+ * Revived for GLPI 11 / 12.0 compatibility.
  */
 
-define('PLUGIN_DASHBOARD_VERSION', '2.1.1');
+define('PLUGIN_DASHBOARD_VERSION', '2.2.0');
 define('PLUGIN_DASHBOARD_MIN_GLPI', '11.0');
-define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0');
+define('PLUGIN_DASHBOARD_MAX_GLPI', '12.0.99'); // exclusive bound in GLPI
 
 function plugin_init_dashboard() {
    global $PLUGIN_HOOKS;
