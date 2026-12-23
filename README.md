@@ -9,16 +9,22 @@ trimmed down to its most useful screens and security-hardened.
 - **Dashboard** (`front/index1.php`) — ticket statistics: daily/monthly/total
   counters, multi-year evolution chart, status breakdown, last-7-days activity,
   server info (OS, uptime, RAM, disk).
+
+  
   <img width="2225" height="1078" alt="image" src="https://github.com/user-attachments/assets/d4776cda-123a-4c46-998c-4fc97081b08e" />
 
 - **Tickets wallboard** (`front/tickets/tickets.php`) — live list of open
   tickets (ID, status, title, technician, requester, location, priority),
   sortable, designed for an always-on display.
+
+  
   <img width="2254" height="680" alt="image" src="https://github.com/user-attachments/assets/d633cf6d-85cf-4500-9726-3e8e2a6e630d" />
 
 - **Metrics** (`front/metrics/index.php`) — dark full-screen KPI view
   (new/assigned/pending/solved, resolution delays, top technicians), overall
   or per entity/group.
+
+  
   <img width="2175" height="1190" alt="image" src="https://github.com/user-attachments/assets/3cc7d7c4-67c6-4284-8ec4-09b1da80a66f" />
   
 - **Configuration** — per-user settings: theme, background, chart colors,
